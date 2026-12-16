@@ -1,5 +1,5 @@
 /** Favorite theme ids (built-in or saved). Fixed key: survives app updates. */
-const STORAGE_KEY = "terraink:favorite-themes";
+const STORAGE_KEY = "5am.routes:favorite-themes";
 
 export function loadFavoriteThemeIds(): string[] {
   try {
