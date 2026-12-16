@@ -1,4 +1,3 @@
-import { maplibregl } from "@/shared/geo/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Theme } from "../domain/catalog";
 import type { Track } from "../domain/track";
@@ -7,6 +6,7 @@ import { routeStyle } from "./routeStyle";
 // One map camera for the vector tiles and GPX. Render at 5x the poster's design
 // units so OpenFreeMap returns local streets even for a phone-size poster.
 async function render(track: Track, theme: Theme): Promise<Blob> {
+  const { maplibregl } = await import("@/shared/geo/maplibre");
   const host = document.createElement("div");
   host.style.cssText = "position:fixed;left:-3000px;top:0;width:1840px;height:2000px;pointer-events:none";
   host.setAttribute("aria-hidden", "true");
@@ -24,7 +24,7 @@ async function render(track: Track, theme: Theme): Promise<Blob> {
     map = view;
     await new Promise<void>((resolve, reject) => {
       timeout = window.setTimeout(() => reject(new Error("Tile timeout")), 35000);
-      view.on("error", event => reject(event.error));
+      view.on("error", event => reject(event.error ?? new Error("Map source failed")));
       view.once("idle", () => {
         if (!view.isSourceLoaded("openfreemap") || !view.isSourceLoaded("course")) {
           reject(new Error("Incomplete map"));
