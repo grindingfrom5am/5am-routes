@@ -1,10 +1,5 @@
-import { AppProviders } from "@/core/AppProviders";
-import AppShell from "@/shared/ui/AppShell";
+import RoutesPage from "@/features/routes/ui/RoutesPage";
 
 export default function App() {
-  return (
-    <AppProviders>
-      <AppShell />
-    </AppProviders>
-  );
+  return <RoutesPage />;
 }
