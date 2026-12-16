@@ -1,4 +1,4 @@
-# Contributing to Terraink
+# Contributing to 5am.routes
 
 Thanks for your interest in contributing. This guide explains the required workflow and the engineering standards used in this repository.
 
@@ -9,8 +9,8 @@ These requirements exist to keep the codebase coherent, extensible, and maintain
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/yousifamanuel/terraink.git
-cd terraink
+git clone https://github.com/grindingfrom5am/5am-routes.git
+cd 5am-routes
 bun install
 ```
 

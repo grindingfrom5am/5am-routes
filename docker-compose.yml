@@ -1,10 +1,10 @@
 services:
-  terraink:
+  5am-routes:
     build:
       context: .
       dockerfile: Dockerfile
-    image: terraink:latest
-    container_name: terraink
+    image: 5am-routes:latest
+    container_name: 5am-routes
     ports:
       - "${APP_PORT:-7200}:80"
     restart: unless-stopped

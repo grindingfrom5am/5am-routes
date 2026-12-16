@@ -137,7 +137,7 @@ function legalPagesPlugin() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${title} – Terraink</title>
+    <title>${title} – 5am.routes</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <style>
       body {
@@ -163,7 +163,7 @@ function legalPagesPlugin() {
   </head>
   <body>
     <main>
-      <a class="back-link" href="/">&larr; Back to Terraink</a>
+      <a class="back-link" href="/">&larr; Back to 5am.routes</a>
 ${body}
     </main>
   </body>
