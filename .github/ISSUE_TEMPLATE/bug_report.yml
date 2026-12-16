@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Terraink doesn't work as expected
+description: Something in 5am.routes doesn't work as expected
 labels: ["bug"]
 body:
   - type: markdown

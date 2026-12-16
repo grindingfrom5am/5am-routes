@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or improvement for Terraink
+description: Suggest an idea or improvement for 5am.routes
 labels: ["feature"]
 body:
   - type: markdown
