@@ -1,3 +1,4 @@
+import { drawRacePins } from "./racePins";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Theme } from "../domain/catalog";
 import type { Track } from "../domain/track";
@@ -33,8 +34,19 @@ async function render(track: Track, theme: Theme): Promise<Blob> {
         resolve();
       });
     });
+    const canvas = document.createElement("canvas");
+    canvas.width = 1840;
+    canvas.height = 2000;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+    ctx.drawImage(view.getCanvas(), 0, 0, canvas.width, canvas.height);
+    ctx.scale(2, 2);
+    drawRacePins(ctx, track, point => {
+      const { x, y } = view.project(point);
+      return [x / 2, y / 2];
+    });
     return await new Promise<Blob>((resolve, reject) => {
-      view.getCanvas().toBlob(blob => blob ? resolve(blob) : reject(new Error("Empty canvas")), "image/png");
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Empty canvas")), "image/png");
     });
   } finally {
     window.clearTimeout(timeout);

@@ -1,3 +1,4 @@
+import { drawRacePins } from "./racePins";
 import { samples, themes, type Theme } from "../domain/catalog";
 import type { Point, Track } from "../domain/track";
 import { blendHex } from "@/shared/utils/color";
@@ -96,15 +97,7 @@ async function draw(data: string, track: Track, theme: Theme) {
   ctx.strokeStyle = ink;
   ctx.lineWidth = 6;
   ctx.stroke();
-  const last = track.segments[track.segments.length - 1];
-  [track.segments[0][0], last[last.length - 1]].forEach((point, index) => {
-    ctx.beginPath();
-    ctx.arc(...position(point), 10, 0, Math.PI * 2);
-    ctx.fillStyle = index ? ink : paper;
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.stroke();
-  });
+  drawRacePins(ctx, track, position);
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Canvas export failed")), "image/png");
   });

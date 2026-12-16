@@ -29,21 +29,11 @@ export function routeStyle(track: Track, theme: Theme) {
     type: "geojson", tolerance: 0,
     data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: track.segments } },
   };
-  const last = track.segments[track.segments.length - 1];
-  style.sources.ends = {
-    type: "geojson",
-    data: { type: "FeatureCollection", features: [track.segments[0][0], last[last.length - 1]].map((coordinates, i) => ({
-      type: "Feature" as const, properties: { finish: Boolean(i) }, geometry: { type: "Point" as const, coordinates },
-    })) },
-  };
   style.layers.push(
     { id: "course-halo", type: "line", source: "course", layout: rounded,
       paint: { "line-width": 20, "line-color": paper, "line-opacity": .88 } },
     { id: "course-line", type: "line", source: "course", layout: rounded,
       paint: { "line-width": 12, "line-color": ink } },
-    { id: "course-ends", type: "circle", source: "ends",
-      paint: { "circle-radius": 17, "circle-stroke-width": 6, "circle-stroke-color": ink,
-        "circle-color": ["case", ["==", ["get", "finish"], true], ink, paper] } },
   );
   return style;
 }
