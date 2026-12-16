@@ -4,7 +4,7 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
 import { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGE_CODES } from "./languages";
 
-const LANGUAGE_STORAGE_KEY = "terraink:language";
+const LANGUAGE_STORAGE_KEY = "5am.routes:language";
 
 /* English is bundled; every other language is its own small chunk,
    loaded only when that language is picked. */
