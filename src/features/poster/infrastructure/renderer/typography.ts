@@ -1,7 +1,6 @@
 import { posterTitleWeight } from "@/core/fonts";
 import { formatCoordinates } from "@/shared/geo/posterBounds";
 import type { Coordinate } from "@/shared/geo/types";
-import { APP_CREDIT_URL } from "@/core/config";
 import { withAlpha } from "@/shared/utils/color";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import {
@@ -9,12 +8,9 @@ import {
   CITY_FONT_BASE_PX,
   COUNTRY_FONT_BASE_PX,
   COORDS_FONT_BASE_PX,
-  ATTRIBUTION_FONT_BASE_PX,
-  ATTRIBUTION_FONT_FAMILY,
   TEXT_GLOW_BLURS,
   formatCityLabel,
   computeCityFontScale,
-  computeAttributionColor,
 } from "@/features/poster/domain/textLayout";
 import {
   buildPosterLayout,
@@ -53,17 +49,12 @@ export function drawPosterText(
   country: string,
   fontFamily: string | undefined,
   showPosterText: boolean,
-  showOverlay: boolean,
-  includeCredits: boolean = true,
   template: PosterStyleTemplate = buildPosterLayout(),
   /** Pre-formatted coordinates; "" hides them. */
   coordinateText: string = formatCoordinates(center.lat, center.lon),
 ): void {
   const text = template.text;
   const textColor = theme.ui?.text || "#111111";
-  const landColor = theme.map?.land || "#808080";
-  const attributionColor = computeAttributionColor(textColor, landColor, showOverlay);
-  const attributionAlpha = showOverlay ? 0.55 : 0.9;
   const titleFontFamily = fontFamily
     ? `"${fontFamily}", "Space Grotesk", sans-serif`
     : '"Space Grotesk", sans-serif';
@@ -75,7 +66,6 @@ export function drawPosterText(
     0.45,
     Math.min(width, height) / TEXT_DIMENSION_REFERENCE_PX,
   );
-  const attributionFontSize = ATTRIBUTION_FONT_BASE_PX * dimScale;
 
   ctx.save();
 
@@ -161,50 +151,6 @@ export function drawPosterText(
       ctx.fillText(coordinateText, anchorX, coordinatesY, maxTextWidth);
       ctx.globalAlpha = 1;
     }
-  }
-
-  const margin = template.attribution.margin;
-  const marginY = template.attribution.marginY ?? margin;
-  ctx.fillStyle = attributionColor;
-  ctx.globalAlpha = attributionAlpha;
-  ctx.textBaseline = "bottom";
-  ctx.font = `300 ${attributionFontSize}px ${ATTRIBUTION_FONT_FAMILY}`;
-
-  if (template.attribution.side === "stacked-left") {
-    ctx.textAlign = "left";
-    ctx.fillText(
-      "\u00a9 OpenStreetMap contributors",
-      width * margin,
-      height * (1 - marginY),
-    );
-    if (includeCredits) {
-      ctx.fillText(
-        `\u00a9 ${APP_CREDIT_URL}`,
-        width * margin,
-        height * (1 - marginY) - attributionFontSize * 1.25,
-      );
-    }
-    ctx.restore();
-    return;
-  }
-
-  ctx.textAlign = "right";
-  ctx.fillText(
-    "\u00a9 OpenStreetMap",
-    width * (1 - margin),
-    height * (1 - marginY),
-  );
-
-  if (includeCredits) {
-    const isRightStack = template.attribution.side === "right";
-    ctx.textAlign = isRightStack ? "right" : "left";
-    ctx.fillText(
-      `\u00a9 ${APP_CREDIT_URL}`,
-      isRightStack ? width * (1 - margin) : width * margin,
-      isRightStack
-        ? height * (1 - marginY) - attributionFontSize * 1.25
-        : height * (1 - marginY),
-    );
   }
 
   ctx.restore();

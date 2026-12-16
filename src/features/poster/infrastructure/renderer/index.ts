@@ -13,7 +13,7 @@ import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
  *
  * 1. Draws the captured map image.
  * 2. Applies gradient fades (top + bottom).
- * 3. Draws poster text (city, country, coords, attribution).
+ * 3. Draws poster text (city, country, coords).
  *
  * Returns the composited canvas + its size metadata.
  */
@@ -33,7 +33,6 @@ export async function compositeExport(
     coordinateText,
     showOverlay = true,
     posterLayout,
-    includeCredits = true,
     markers = [],
     markerIcons = [],
     markerProjection,
@@ -124,8 +123,6 @@ export async function compositeExport(
     displayCountry,
     fontFamily,
     showPosterText,
-    showOverlay,
-    includeCredits,
     template,
     coordinateText,
   );
