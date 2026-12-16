@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { localStorageCache } from "@/core/cache/localStorageCache";
 
-const PREFS_KEY = "terraink.colorEditor.prefs";
+const PREFS_KEY = "5am.routes.colorEditor.prefs";
 // Viewer preference: keep it for a year.
 const PREFS_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 
