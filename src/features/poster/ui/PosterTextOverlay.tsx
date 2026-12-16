@@ -2,19 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { posterTitleWeight } from "@/core/fonts";
 import { measureTextWidthPerPx } from "@/shared/utils/textFit";
 import { formatCoordinates } from "@/shared/geo/posterBounds";
-import { APP_CREDIT_URL } from "@/core/config";
 import { withAlpha } from "@/shared/utils/color";
 import {
   TEXT_DIMENSION_REFERENCE_PX,
   CITY_FONT_BASE_PX,
   COUNTRY_FONT_BASE_PX,
   COORDS_FONT_BASE_PX,
-  ATTRIBUTION_FONT_BASE_PX,
-  ATTRIBUTION_FONT_FAMILY,
   formatCityLabel,
   textGlowShadow,
   computeCityFontScale,
-  computeAttributionColor,
 } from "@/features/poster/domain/textLayout";
 import {
   DOUBLE_LINE_GAP,
@@ -40,8 +36,6 @@ interface PosterTextOverlayProps {
   showPosterText: boolean;
   /** Pre-formatted coordinates; "" hides them. */
   coordinateText?: string;
-  includeCredits: boolean;
-  showOverlay: boolean;
   template: PosterStyleTemplate;
 }
 
@@ -58,8 +52,6 @@ export default function PosterTextOverlay({
   borderLineColor,
   showPosterText,
   coordinateText,
-  includeCredits,
-  showOverlay,
   template,
 }: PosterTextOverlayProps) {
   const toCqMin = (px: number) => (px / TEXT_DIMENSION_REFERENCE_PX) * 100;
@@ -104,17 +96,6 @@ export default function PosterTextOverlay({
     toCqMin(COUNTRY_FONT_BASE_PX) * text.countryScale
   }cqmin`;
   const coordsFontSize = `${toCqMin(COORDS_FONT_BASE_PX) * text.coordsScale}cqmin`;
-  const attributionFontSize = `${toCqMin(ATTRIBUTION_FONT_BASE_PX)}cqmin`;
-  const attributionColor = computeAttributionColor(textColor, landColor, showOverlay);
-  const attributionOpacity = showOverlay ? 0.55 : 0.9;
-  const margin = template.attribution.margin * 100;
-  const marginY = (template.attribution.marginY ?? template.attribution.margin) * 100;
-  const attributionBaseStyle = {
-    fontFamily: ATTRIBUTION_FONT_FAMILY,
-    color: attributionColor,
-    opacity: attributionOpacity,
-    fontSize: attributionFontSize,
-  };
   const textBoxStyle = {
     left:
       text.align === "center"
@@ -125,24 +106,6 @@ export default function PosterTextOverlay({
     width: `${text.width * 100}%`,
     textAlign: text.align,
   } as const;
-  const creditPosition =
-    template.attribution.side === "right"
-      ? {
-          right: `${margin}%`,
-          bottom: `calc(${marginY}% + ${toCqMin(ATTRIBUTION_FONT_BASE_PX) * 1.25}cqmin)`,
-          textAlign: "right" as const,
-        }
-      : template.attribution.side === "stacked-left"
-        ? {
-            left: `${margin}%`,
-            bottom: `calc(${marginY}% + ${toCqMin(ATTRIBUTION_FONT_BASE_PX) * 1.25}cqmin)`,
-            textAlign: "left" as const,
-          }
-        : {
-            left: `${margin}%`,
-            bottom: `${marginY}%`,
-            textAlign: "left" as const,
-          };
 
   return (
     <div className="poster-text-overlay" style={{ color: textColor }}>
@@ -248,29 +211,6 @@ export default function PosterTextOverlay({
             </p>
           ) : null}
         </>
-      )}
-
-      <span
-        className="poster-attribution"
-        style={{
-          ...attributionBaseStyle,
-          bottom: `${marginY}%`,
-          right: `${margin}%`,
-        }}
-      >
-        &copy; OpenStreetMap
-      </span>
-
-      {includeCredits && (
-        <span
-          className="poster-credits"
-          style={{
-            ...attributionBaseStyle,
-            ...creditPosition,
-          }}
-        >
-          &copy; {APP_CREDIT_URL}
-        </span>
       )}
     </div>
   );

@@ -117,7 +117,6 @@ export const DEFAULT_FORM: PosterForm = {
   coordinateFormat: "nsew",
   showCoordinates: true,
   coordinateSeparator: "/",
-  includeCredits: true,
   includeLandcover: true,
   includeBuildings: false,
   includeWater: true,

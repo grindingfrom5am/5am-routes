@@ -488,8 +488,6 @@ export default function PreviewPanel() {
                   })
                 : ""
             }
-            includeCredits={form.includeCredits}
-            showOverlay={form.showMarkers}
             template={posterLayout}
           />
 
