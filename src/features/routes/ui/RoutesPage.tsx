@@ -1,10 +1,10 @@
 import { readGpx } from "../infrastructure/readGpx";
 import { useEffect, useRef, useState } from "react";
-import { fields, formats, samples, sampleDetails, themes, type Theme, type Details } from "../domain/catalog";
+import { featuredRace, season, fields, formats, samples, sampleDetails, themes, type Theme, type Details } from "../domain/catalog";
 import { Poster, type Design } from "./Poster";
 import "@/styles/routes.css";
 
-const initial: Design = { race: 0, details: sampleDetails(0), theme: "Obsidian Dark" };
+const initial: Design = { race: featuredRace, details: sampleDetails(featuredRace), theme: "Obsidian Dark" };
 const source = "https://github.com/grindingfrom5am/5am-routes/tree/step-1/fork-cleanup";
 type Panel = "cart" | "strava" | "preview";
 type Item = { design: Design; format: number };
@@ -95,7 +95,7 @@ export default function RoutesPage() {
           <h2 id="spec">NOT A MEDAL<br/>IN A DRAWER.<br/>YOUR EXACT<br className="narrow"/> GPS ROUTE.</h2>
           <figure>
             <Poster design={initial} framed />
-            <figcaption>NYC MARATHON 2025 &nbsp; / &nbsp; 18 × 24 IN</figcaption>
+            <figcaption>NYC MARATHON {season} &nbsp; / &nbsp; 18 × 24 IN</figcaption>
           </figure>
         </section>
         <section id="create" aria-label="Create your poster">
@@ -124,7 +124,9 @@ export default function RoutesPage() {
                     setDesign({ theme: design.theme, race, details: sampleDetails(race) });
                   }}>
                   {design.track && <option value={-1} disabled>My GPX route</option>}
-                  {samples.map((sample, i) => <option value={i} key={i}>{sample.title} 2025</option>)}
+                  <optgroup label={season + " Abbott World Marathon Majors"}>
+                    {samples.map((sample, i) => <option value={i} key={sample.id}>{sample.city} Marathon {season}</option>)}
+                  </optgroup>
                 </select>
                 <input ref={input} hidden type="file" accept=".gpx,application/gpx+xml" onChange={event => {
                   const file = event.target.files?.[0];
@@ -135,7 +137,7 @@ export default function RoutesPage() {
                   {reading ? "READING…" : "UPLOAD .GPX"}
                 </button>
               </div>
-              <p className="note" role="status">{notice || (design.track ? "GPX loaded locally. Add your finish details below." : "2025 GPX courses with sample finish stats. Your GPX file stays on this device.")}</p>
+              <p className="note" role="status">{notice || (design.track ? "GPX loaded locally. Add your finish details below." : <>{samples[design.race].date} {season} · {samples[design.race].city} Marathon. {samples[design.race].id === "tokyo" ? "2025 course reference. " : ""}Sample stats. Your GPX stays on this device.</>)}</p>
             </fieldset>
             <fieldset>
               <legend><small>02</small> POSTER DETAILS</legend>
