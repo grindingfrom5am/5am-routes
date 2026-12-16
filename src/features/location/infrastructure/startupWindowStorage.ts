@@ -2,7 +2,7 @@
  * Whether the startup location window is shown. A fixed key (no app version
  * in it), so the choice survives app updates.
  */
-const STORAGE_KEY = "terraink:startup-window-hidden";
+const STORAGE_KEY = "5am.routes:startup-window-hidden";
 
 export function loadStartupWindowHidden(): boolean {
   try {
