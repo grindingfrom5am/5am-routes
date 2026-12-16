@@ -285,7 +285,7 @@ export default function StartupLocationModal({
       >
         <div className="startup-location-logo-wrap" aria-hidden="true">
           <img className="startup-location-logo" src={logo} alt="" />
-          <p className="startup-location-app-name">Terraink</p>
+          <p className="startup-location-app-name">5am.routes</p>
         </div>
         <div className="startup-location-card is-visible">
           <CampaignIntro campaign={campaign} />
@@ -310,7 +310,7 @@ export default function StartupLocationModal({
     >
       <div className="startup-location-logo-wrap" aria-hidden="true">
         <img className="startup-location-logo" src={logo} alt="" />
-        <p className="startup-location-app-name">Terraink</p>
+        <p className="startup-location-app-name">5am.routes</p>
       </div>
 
       <div className="startup-location-card is-visible">
