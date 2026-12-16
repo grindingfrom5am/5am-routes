@@ -1,7 +1,7 @@
 import type { MobileTab } from "./MobileNavBar";
 
 /** Window event that asks the app shell to show a side-panel tab. */
-export const OPEN_PANEL_TAB_EVENT = "terraink:open-panel-tab";
+export const OPEN_PANEL_TAB_EVENT = "5am.routes:open-panel-tab";
 
 export interface OpenPanelTabDetail {
   tab: MobileTab;

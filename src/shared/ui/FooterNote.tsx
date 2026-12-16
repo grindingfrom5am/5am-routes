@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import {
-  APP_VERSION,
+  REPO_URL,
+  SOCIAL_INSTAGRAM,
   CONTACT_EMAIL,
   LEGAL_NOTICE_URL,
   PRIVACY_URL,
@@ -43,7 +44,6 @@ function handleCookieSettings() {
 
 export default function FooterNote() {
   const { t } = useTranslation();
-  const appVersion = APP_VERSION;
   const [isAttributionOpen, setIsAttributionOpen] = useState(false);
   const contactEmail = String(CONTACT_EMAIL ?? "").trim();
   // These vars hold the raw markdown URLs; the links open the in-app modal.
@@ -102,33 +102,15 @@ export default function FooterNote() {
 
       <div className="desktop-footer-middle">
         <p className="made-note">
-          {/* One inline box, so the heart follows the text direction
-              (in Arabic it ends the sentence on the left). */}
-          <span>
-            <Trans
-              i18nKey="shell.footer.madeWith"
-              values={{ version: appVersion }}
-              components={{ heart: <span className="heart" /> }}
-            />
-          </span>
+          <span dir="ltr">5am.routes · <a className="source-link" href={SOCIAL_INSTAGRAM}>@5am.routes</a> · <a className="source-link" href={REPO_URL}>AGPL-3.0 source</a></span>
         </p>
       </div>
 
       <div className="desktop-footer-right">
         <p className="source-note">
-          <Trans
-            i18nKey="shell.footer.mapData"
-            components={{
-              link: (
-                <a
-                  className="source-link"
-                  href="https://www.openstreetmap.org/copyright"
-                  target="_blank"
-                  rel="noreferrer"
-                />
-              ),
-            }}
-          />
+          <a className="source-link" href="https://www.openstreetmap.org/copyright" dir="ltr">
+            Map data © OpenStreetMap contributors (ODbL)
+          </a>
         </p>
         {/* Desktop: opens the attribution modal (hidden on mobile via CSS). */}
         <button

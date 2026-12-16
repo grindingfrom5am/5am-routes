@@ -177,7 +177,7 @@ function HelpUsGrowSection({
   );
 }
 
-/* ── Built with: the services and data Terraink relies on ── */
+/* ── Built with: the services and data 5am.routes relies on ── */
 
 const SERVICE_CREDITS = [
   { name: "OpenStreetMap", roleKey: "shell.info.builtWith.mapData", href: "https://www.openstreetmap.org/copyright" },
