@@ -2,7 +2,7 @@
  * Whether the user opened or closed the video guide. A fixed key (no app
  * version in it), so the choice survives app updates.
  */
-const STORAGE_KEY = "terraink:video-guide";
+const STORAGE_KEY = "5am.routes:video-guide";
 
 export interface VideoGuideState {
   clicked: boolean;

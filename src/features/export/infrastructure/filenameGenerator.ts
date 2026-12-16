@@ -6,7 +6,7 @@ import {
 } from "@/features/export/domain/fileName";
 
 /** Used when the chosen parts leave nothing for the file name. */
-const FALLBACK_NAME = "terraink";
+const FALLBACK_NAME = "5am.routes";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 

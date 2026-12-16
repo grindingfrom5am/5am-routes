@@ -2,7 +2,7 @@
  * All-time number of downloads in this browser. A fixed key (no app version
  * in it), so the number survives app updates.
  */
-const STORAGE_KEY = "terraink:download-count";
+const STORAGE_KEY = "5am.routes:download-count";
 
 export function loadAllTimeDownloadCount(): number | null {
   try {

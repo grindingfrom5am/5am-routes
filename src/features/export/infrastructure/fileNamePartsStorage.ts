@@ -6,7 +6,7 @@ import {
 } from "@/features/export/domain/fileName";
 
 /** A fixed key (no app version in it), so the choice survives app updates. */
-const STORAGE_KEY = "terraink:file-name-parts";
+const STORAGE_KEY = "5am.routes:file-name-parts";
 
 export function loadFileNameParts(): FileNamePart[] {
   try {

@@ -39,7 +39,6 @@ interface LayeredSvgOptions {
   /** Pre-formatted coordinates for the poster; "" hides them. */
   coordinateText?: string;
   showOverlay: boolean;
-  includeCredits: boolean;
   /** Text position and alignment on the poster. */
   posterLayout?: Partial<PosterLayoutOptions>;
   markers: MarkerItem[];
@@ -97,7 +96,6 @@ export async function createLayeredSvgBlobFromMap({
   showPosterText,
   coordinateText,
   showOverlay,
-  includeCredits,
   posterLayout,
   markers,
   markerIcons,
@@ -288,8 +286,6 @@ export async function createLayeredSvgBlobFromMap({
           displayCountry,
           fontFamily,
           showPosterText,
-          showOverlay,
-          includeCredits,
           template,
           coordinateText,
         );
