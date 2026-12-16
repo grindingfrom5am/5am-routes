@@ -171,7 +171,7 @@ const ROWS: Record<PosterTextPosition, Pick<PosterTextLayoutSpec, "cityY" | "div
   top: { cityY: 0.081, dividerY: 0.125, countryY: 0.15, coordsY: 0.184 },
 };
 
-/** Terraink's classic overlay: the same soft fade at the top and bottom. */
+/** 5am.routes's classic overlay: the same soft fade at the top and bottom. */
 const FADE: PosterFadeSpec = { top: 0.25, bottom: 0.25 };
 
 /** Length of the short divider line under a left/right-aligned title. */
