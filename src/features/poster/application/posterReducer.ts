@@ -88,7 +88,6 @@ export interface PosterForm {
   showCoordinates: boolean;
   /** Text between latitude and longitude; "" = none (just a space). */
   coordinateSeparator: string;
-  includeCredits: boolean;
   includeLandcover: boolean;
   includeBuildings: boolean;
   includeWater: boolean;
