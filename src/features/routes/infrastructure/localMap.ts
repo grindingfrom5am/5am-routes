@@ -112,12 +112,12 @@ async function draw(data: string, track: Track, theme: Theme) {
 
 const cache = new Map<string, Promise<Blob>>();
 export function localMap(track: Track, theme: Theme) {
-  const index = samples.findIndex(sample => sample.track === track);
-  if (index < 0) return;
-  const key = index + theme;
+  const sample = samples.find(sample => sample.track === track);
+  if (!sample) return;
+  const key = sample.id + theme;
   const existing = cache.get(key);
   if (existing) return existing;
-  const job = draw(streets[index], track, theme);
+  const job = draw(streets[sample.id], track, theme);
   cache.set(key, job);
   job.catch(() => cache.delete(key));
   return job;
