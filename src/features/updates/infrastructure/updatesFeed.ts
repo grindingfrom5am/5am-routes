@@ -4,7 +4,7 @@ import type { UpdateRelease } from "../domain/types";
  * The version whose news the user opened last. A fixed key (no app version
  * in it), so it survives app updates.
  */
-const SEEN_KEY = "terraink:news-seen";
+const SEEN_KEY = "5am.routes:news-seen";
 
 /** Loads the release notes list; an empty list when it can't be read. */
 export async function fetchUpdateReleases(url: string): Promise<UpdateRelease[]> {
