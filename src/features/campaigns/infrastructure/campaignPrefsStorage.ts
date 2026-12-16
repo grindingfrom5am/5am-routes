@@ -1,4 +1,4 @@
-const keyFor = (id: string) => `terraink:campaign-seen:${id}`;
+const keyFor = (id: string) => `5am.routes:campaign-seen:${id}`;
 
 /** Whether this visitor already saw the campaign's announcement. */
 export function isCampaignSeen(id: string): boolean {
