@@ -41,10 +41,37 @@ export function drawRacePins(ctx: CanvasRenderingContext2D, track: Track, positi
   }));
   const { heads } = pairs.reduce((best, p) => p.cost < best.cost ? p : best);
   heads.forEach(({ cx, cy, angle }, index) => {
-    const color = index ? "#e32430" : "#0c994c";
+    const color = "#e32430";
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
+    if (index === 0) {
+      // MapMarkerIcon supplied by the customer, scaled around (12, 9)
+      // so its exact (12, 20.5) tip remains anchored to the course start.
+      const scale = reach / 11.5;
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.moveTo(0, 11.5);
+      ctx.bezierCurveTo(0, 11.5, -6, 4.5, -6, 0);
+      ctx.bezierCurveTo(-6, -3.31, -3.31, -6, 0, -6);
+      ctx.bezierCurveTo(3.31, -6, 6, -3.31, 6, 0);
+      ctx.bezierCurveTo(6, 4.5, 0, 11.5, 0, 11.5);
+      ctx.closePath();
+      ctx.lineCap = ctx.lineJoin = "round";
+      // A narrow white halo keeps the red outline legible on every theme.
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.5, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
     ctx.beginPath();
     ctx.moveTo(0, reach);
     ctx.bezierCurveTo(-6, 44, -radius, 17, -radius, 0);
@@ -65,20 +92,11 @@ export function drawRacePins(ctx: CanvasRenderingContext2D, track: Track, positi
     ctx.arc(0, 0, 20, 0, 2*Math.PI);
     ctx.fillStyle = "#fff";
     ctx.fill();
-    if (index) {
-      ctx.clip();
-      ctx.fillStyle = "#080808";
-      for (let row = -2; row < 2; row++)
-        for (let col = -2; col < 2; col++)
-          if ((row + col) % 2 === 0) ctx.fillRect(10*col, 10*row, 10, 10);
-    } else {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(-7,-12);
-      ctx.lineTo(13,0);
-      ctx.lineTo(-7,12);
-      ctx.fill();
-    }
+    ctx.clip();
+    ctx.fillStyle = "#080808";
+    for (let row = -2; row < 2; row++)
+      for (let col = -2; col < 2; col++)
+        if ((row + col) % 2 === 0) ctx.fillRect(10*col, 10*row, 10, 10);
     ctx.restore();
   });
 }
