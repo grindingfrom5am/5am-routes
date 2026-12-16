@@ -35,7 +35,7 @@ import {
 import { shouldOfferVideoGuide } from "./videoGuidePrompt";
 import { getDisplayMode } from "./useSessionAnalytics";
 
-const EXPORT_COUNT_STORAGE_KEY = "terraink.poster.count";
+const EXPORT_COUNT_STORAGE_KEY = "5am.routes.poster.count";
 
 export type SupportPromptVariant = "follow" | "videoGuide";
 
@@ -44,7 +44,7 @@ export interface SupportPromptState {
   variant: SupportPromptVariant;
 }
 
-export const SUPPORT_PROMPT_EVENT = "terraink:support-prompt";
+export const SUPPORT_PROMPT_EVENT = "5am.routes:support-prompt";
 
 // Use a 1-year TTL so the export count persists across sessions.
 const EXPORT_COUNT_TTL_MS = 365 * 24 * 60 * 60 * 1000;
@@ -237,7 +237,6 @@ export function useExport() {
             showPosterText: form.showPosterText,
             coordinateText,
             showOverlay: form.showMarkers,
-            includeCredits: form.includeCredits,
             posterLayout: getPosterLayoutOptions(form),
             markers: hasVisibleMarkers ? state.markers : [],
             markerIcons: hasVisibleOverlays
@@ -279,7 +278,6 @@ export function useExport() {
           showPosterText: form.showPosterText,
           coordinateText,
           showOverlay: form.showMarkers,
-          includeCredits: form.includeCredits,
           posterLayout: getPosterLayoutOptions(form),
           markers: hasVisibleMarkers ? state.markers : [],
           markerIcons: hasVisibleOverlays
