@@ -5,8 +5,10 @@ import type { Point, Track } from "../domain/track";
 export function drawRacePins(ctx: CanvasRenderingContext2D, track: Track, position: (point: Point) => Point) {
   const last = track.segments[track.segments.length - 1];
   const tips = [position(track.segments[0][0]), position(last[last.length - 1])];
-  const radius = 28;
-  const reach = 55;
+  // Approximately 14 × 19 px on a 368 px wide map, including the halo.
+  // Keep both pins compact so the GPS line remains the focus.
+  const radius = 14;
+  const reach = 26;
   const margin = radius + 4;
   const lines = track.segments.map(segment => segment.map(position));
   function clearance(x: number, y: number) {
@@ -35,19 +37,19 @@ export function drawRacePins(ctx: CanvasRenderingContext2D, track: Track, positi
     const crossing = (a.cx-b.cx)*(tips[0][0]-tips[1][0]) + (a.cy-b.cy)*(tips[0][1]-tips[1][1]) < 0;
     const obscuresTip = tips.some(([x,y], i) => {
       const other = i ? a : b;
-      return Math.hypot(x-other.cx, y-other.cy) < margin + 14;
+      return Math.hypot(x-other.cx, y-other.cy) < margin + 7;
     });
     return { heads: [a,b], cost: a.cost+b.cost + (obscuresTip ? 300 : 0) + (gap < 2*margin+5 ? 1000 : 0) + (crossing ? 200 : 0) };
   }));
   const { heads } = pairs.reduce((best, p) => p.cost < best.cost ? p : best);
   heads.forEach(({ cx, cy, angle }, index) => {
-    const color = "#e32430";
+    const color = index === 0 ? "#e32430" : "#ffd000";
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
-    if (index === 0) {
-      // MapMarkerIcon supplied by the customer, scaled around (12, 9)
-      // so its exact (12, 20.5) tip remains anchored to the course start.
+    {
+      // Both endpoints use the supplied MapMarkerIcon geometry.
+      // Its (12, 20.5) tip remains anchored to the recorded GPS point.
       const scale = reach / 11.5;
       ctx.scale(scale, scale);
       ctx.beginPath();
@@ -58,45 +60,33 @@ export function drawRacePins(ctx: CanvasRenderingContext2D, track: Track, positi
       ctx.bezierCurveTo(6, 4.5, 0, 11.5, 0, 11.5);
       ctx.closePath();
       ctx.lineCap = ctx.lineJoin = "round";
-      // A narrow white halo keeps the red outline legible on every theme.
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 2.8;
+      // Yellow needs a dark outline for contrast on Lab White.
+      ctx.strokeStyle = index === 0 ? "#fff" : "#292929";
+      ctx.lineWidth = 3;
       ctx.stroke();
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
       ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, 2.5, 0, 2 * Math.PI);
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.restore();
-      return;
+      if (index === 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.5, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+      } else {
+        // Keep the checkerboard upright even when the pin leans.
+        ctx.rotate(-angle);
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.5, 0, 2 * Math.PI);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.clip();
+        ctx.fillStyle = "#080808";
+        for (let row = -1; row <= 1; row++)
+          for (let col = -1; col <= 1; col++)
+            if ((row + col) % 2 === 0)
+              ctx.fillRect((col - .5) * 2.5, (row - .5) * 2.5, 2.5, 2.5);
+      }
     }
-    ctx.beginPath();
-    ctx.moveTo(0, reach);
-    ctx.bezierCurveTo(-6, 44, -radius, 17, -radius, 0);
-    ctx.arc(0, 0, radius, Math.PI, 2*Math.PI);
-    ctx.bezierCurveTo(radius, 17, 6, 44, 0, reach);
-    ctx.closePath();
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = "rgba(0,0,0,.4)";
-    ctx.stroke();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = "#fff";
-    ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.rotate(-angle);
-    ctx.beginPath();
-    ctx.arc(0, 0, 20, 0, 2*Math.PI);
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-    ctx.clip();
-    ctx.fillStyle = "#080808";
-    for (let row = -2; row < 2; row++)
-      for (let col = -2; col < 2; col++)
-        if ((row + col) % 2 === 0) ctx.fillRect(10*col, 10*row, 10, 10);
     ctx.restore();
   });
 }
