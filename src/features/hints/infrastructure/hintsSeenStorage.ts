@@ -1,4 +1,4 @@
-const STORAGE_KEY = "terraink:hints-seen";
+const STORAGE_KEY = "5am.routes:hints-seen";
 
 /** Ids of the feature hints this visitor has already seen. */
 export function loadSeenHints(): string[] {
