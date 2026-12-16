@@ -1,3 +1,4 @@
+import { readGpx } from "../infrastructure/readGpx";
 import { useEffect, useRef, useState } from "react";
 import { fields, formats, samples, sampleDetails, themes, type Theme, type Details } from "../domain/catalog";
 import { Poster, type Design } from "./Poster";
@@ -5,7 +6,7 @@ import "@/styles/routes.css";
 
 const initial: Design = { race: 0, details: sampleDetails(0), theme: "Obsidian Dark" };
 const source = "https://github.com/grindingfrom5am/5am-routes/tree/step-1/fork-cleanup";
-type Panel = "cart" | "strava" | "upload" | "preview";
+type Panel = "cart" | "strava" | "preview";
 type Item = { design: Design; format: number };
 
 function Arrow() {
@@ -37,7 +38,28 @@ export default function RoutesPage() {
   const [panel, setPanel] = useState<Panel>("cart");
   const dialog = useRef<HTMLDialogElement>(null);
   const raceSelect = useRef<HTMLSelectElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const [notice, setNotice] = useState("");
+  const [reading, setReading] = useState(false);
   const selected = formats[format];
+  async function importTrack(file: File) {
+    setReading(true);
+    setNotice("");
+    try {
+      const track = await readGpx(file);
+      setDesign(previous => ({
+        theme: previous.theme, race: -1, track,
+        details: {
+          title: file.name.replace(/\.gpx$/i, "").slice(0, 28), location: "",
+          distance: track.distance.toFixed(2) + " km", time: "", elevation: "",
+        },
+      }));
+    } catch {
+      setNotice("Choose a valid GPX track or route up to 15 MB.");
+    } finally {
+      setReading(false);
+    }
+  }
   const open = (value: Panel) => {
     setPanel(value);
     dialog.current?.showModal();
@@ -73,14 +95,15 @@ export default function RoutesPage() {
           <h2 id="spec">NOT A MEDAL<br/>IN A DRAWER.<br/>YOUR EXACT<br className="narrow"/> GPS ROUTE.</h2>
           <figure>
             <Poster design={initial} framed />
-            <figcaption>NYC MARATHON 2026 &nbsp; / &nbsp; 18 × 24 IN</figcaption>
+            <figcaption>NYC MARATHON 2025 &nbsp; / &nbsp; 18 × 24 IN</figcaption>
           </figure>
         </section>
         <section id="create" aria-label="Create your poster">
           <div className="preview">
-            <button className="enlarge" onClick={() => open("preview")} aria-label="Enlarge poster preview">
+            <div className="enlarge">
               <Poster design={design} framed={format === 2} />
-            </button>
+              <button className="zoom-map" aria-label="Enlarge poster preview" onClick={() => open("preview")} />
+            </div>
             <div className="themes" role="group" aria-label="Poster theme">
               {(Object.keys(themes) as Theme[]).map(theme =>
                 <button key={theme} aria-pressed={theme === design.theme} onClick={() => setDesign({ ...design, theme })}>
@@ -94,16 +117,25 @@ export default function RoutesPage() {
               <legend><small>01</small> YOUR ROUTE</legend>
               <Connect onClick={connect} />
               <div className="sources">
-                <select aria-label="Pick a 2026 race" ref={raceSelect} value={design.race}
+                <select aria-label="Pick a race" ref={raceSelect} value={design.race} disabled={reading}
                   onChange={event => {
                     const race = Number(event.target.value);
-                    setDesign({ ...design, race, details: sampleDetails(race) });
+                    setNotice("");
+                    setDesign({ theme: design.theme, race, details: sampleDetails(race) });
                   }}>
-                  {samples.map((sample, i) => <option value={i} key={i}>{sample.title} 2026</option>)}
+                  {design.track && <option value={-1} disabled>My GPX route</option>}
+                  {samples.map((sample, i) => <option value={i} key={i}>{sample.title} 2025</option>)}
                 </select>
-                <button className="upload" onClick={() => open("upload")}>UPLOAD .GPX</button>
+                <input ref={input} hidden type="file" accept=".gpx,application/gpx+xml" onChange={event => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (file) void importTrack(file);
+                }} />
+                <button className="upload" disabled={reading} onClick={() => input.current?.click()}>
+                  {reading ? "READING…" : "UPLOAD .GPX"}
+                </button>
               </div>
-              <p className="note">Pick a 2026 race. Routes and stats are illustrative.</p>
+              <p className="note" role="status">{notice || (design.track ? "GPX loaded locally. Add your finish details below." : "2025 GPX courses with sample finish stats. Your GPX file stays on this device.")}</p>
             </fieldset>
             <fieldset>
               <legend><small>02</small> POSTER DETAILS</legend>
@@ -137,11 +169,13 @@ export default function RoutesPage() {
         <a href="#top" className="wordmark">5am.routes</a>
         <a href="https://www.instagram.com/5am.routes/">@5am.routes</a>
         <a href={source}>AGPL-3.0 source</a>
+        <a href="https://openfreemap.org/">OpenFreeMap</a>
+        <a href="https://openmaptiles.org/">OpenMapTiles</a>
         <a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors (ODbL)</a>
       </footer>
       <dialog ref={dialog} aria-labelledby="panel-title">
         <div className="dialog-head">
-          <h2 id="panel-title">{{ cart: "YOUR CART", preview: "YOUR POSTER", strava: "CONNECT STRAVA", upload: "UPLOAD .GPX" }[panel]}</h2>
+          <h2 id="panel-title">{{ cart: "YOUR CART", preview: "YOUR POSTER", strava: "CONNECT STRAVA" }[panel]}</h2>
           <button aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
         </div>
         {panel === "preview" ? <Poster design={design} framed={format === 2}/> :
@@ -159,8 +193,8 @@ export default function RoutesPage() {
             </>}
             <a className="build" href="#create" onClick={() => dialog.current?.close()}>BACK TO BUILDER <Arrow /></a>
           </> : <>
-            <p>{panel === "strava" ? "Strava connection" : "GPX import"} is coming soon. Try a sample race to design your poster.</p>
-            <button className="build" onClick={goToRaces}>PICK A 2026 RACE <Arrow /></button>
+            <p>Strava connection is coming soon. Try a sample race to design your poster.</p>
+            <button className="build" onClick={goToRaces}>PICK A RACE <Arrow /></button>
           </>}
       </dialog>
     </>
