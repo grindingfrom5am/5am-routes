@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://terraink.app/sitemap.xml
+Sitemap: https://routes.grindingfrom5am.com/sitemap.xml
