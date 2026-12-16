@@ -5,7 +5,7 @@
       "done": "完了"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "ピン",
       "heart": "ハート",
       "home": "ホーム",
@@ -150,12 +150,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Terrainkをインストールすると、すばやく快適に使えます。",
+      "deferred": "5am.routesをインストールすると、すばやく快適に使えます。",
       "addToHomeScreen": "ホーム画面に追加",
       "maybeLater": "あとで",
       "diagnostics": "診断",
       "iosHint": "<share/>をタップして<strong>ホーム画面に追加</strong>を選ぶと、すばやく快適に使えます。",
-      "androidHint": "すばやく快適に使うには、ブラウザのメニューからTerrainkをインストールしてください：<strong>アプリをインストール</strong>または<strong>ホーム画面に追加</strong>"
+      "androidHint": "すばやく快適に使うには、ブラウザのメニューから5am.routesをインストールしてください：<strong>アプリをインストール</strong>または<strong>ホーム画面に追加</strong>"
     },
     "diagnostics": {
       "ariaLabel": "インストール診断",
@@ -274,7 +274,7 @@
       "longitude": "経度（任意）"
     },
     "geo": {
-      "deniedNative": "位置情報へのアクセスがブロックされています。端末の設定でTerrainkの位置情報を許可してから、もう一度お試しください。",
+      "deniedNative": "位置情報へのアクセスがブロックされています。端末の設定で5am.routesの位置情報を許可してから、もう一度お試しください。",
       "deniedBrowser": "位置情報へのアクセスがブロックされています。ブラウザの設定で位置情報を許可してから、もう一度お試しください。",
       "unsupported": "このブラウザは位置情報に対応していません。",
       "insecure": "位置情報の利用には安全な接続（HTTPS）が必要です。",
@@ -402,7 +402,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink で {{name}} を楽しもう",
+      "title": "5am.routes で {{name}} を楽しもう",
       "hint": "新しいテーマを試してみよう。"
     }
   },
@@ -577,11 +577,11 @@
     "support": {
       "close": "閉じる",
       "headline": "✨ ポスターができました！",
-      "text": "InstagramでTerrainkをフォローして、マップのアイデアやデザインのコツ、最新機能をチェックしましょう。作ったポスターもぜひ見せてください。",
+      "text": "Instagramで5am.routesをフォローして、マップのアイデアやデザインのコツ、最新機能をチェックしましょう。作ったポスターもぜひ見せてください。",
       "followUs": "フォローする",
-      "videoText": "Terraink をもっと活用したい方へ。全メニューを 6 分で紹介するガイドをご覧ください。",
+      "videoText": "5am.routes をもっと活用したい方へ。全メニューを 6 分で紹介するガイドをご覧ください。",
       "videoWatch": "YouTube で見る",
-      "videoAlt": "Terraink 動画ガイド"
+      "videoAlt": "5am.routes 動画ガイド"
     },
     "errors": {
       "mapNotReady": "マップの準備ができていません。",
@@ -643,7 +643,7 @@
       "imprint": "運営者情報",
       "privacy": "プライバシー",
       "cookieSettings": "Cookie設定",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | ドイツ・ハノーファーで <heart>❤︎</heart> を込めて制作",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "地図データ © <link>OpenStreetMap contributors</link>",
       "moreAttribution": "その他の地図クレジット"
     },
@@ -671,24 +671,24 @@
       "close": "{{title}}を閉じる"
     },
     "ad": {
-      "label": "広告でTerrainkは無料です"
+      "label": "広告で5am.routesは無料です"
     },
     "about": {
-      "dialog": "Terrainkについて"
+      "dialog": "5am.routesについて"
     },
     "info": {
       "helpTitle": "開発を応援",
-      "helpCopy": "Terrainkは完全にクライアント側で動くオープンソースです。ロードマップに参加して、マップアートの未来をいっしょに作りましょう！",
+      "helpCopy": "5am.routesは完全にクライアント側で動くオープンソースです。ロードマップに参加して、マップアートの未来をいっしょに作りましょう！",
       "supportProject": "プロジェクトを応援",
       "spreadWord": "シェアする",
       "supportMission": "活動を応援",
       "githubRepo": "GitHubリポジトリ",
-      "openRepo": "GitHubでTerrainkのリポジトリを開く",
-      "starRepo": "GitHubでTerrainkにスターを付ける",
+      "openRepo": "GitHubで5am.routesのリポジトリを開く",
+      "starRepo": "GitHubで5am.routesにスターを付ける",
       "star": "スター",
       "donate": "寄付",
-      "donateLabel": "Terrainkを無料で続けるために寄付で応援",
-      "follow": "{{network}}でTerrainkをフォロー",
+      "donateLabel": "5am.routesを無料で続けるために寄付で応援",
+      "follow": "{{network}}で5am.routesをフォロー",
       "credits": "クレジットを入れて、このツールを広めましょう",
       "builtWith": {
         "title": "使用サービス",
@@ -704,7 +704,7 @@
       "githubRepository": "GitHubリポジトリ"
     },
     "header": {
-      "logoAlt": "Terrainkのロゴ",
+      "logoAlt": "5am.routesのロゴ",
       "tagline": "無料のマップポスター・壁紙メーカー",
       "about": "概要"
     },
@@ -731,7 +731,7 @@
       "doneEditing": "編集を終了"
     },
     "donate": {
-      "intro": "Terraink と、それを支えるオープンなプロジェクトを応援できます。リンクは新しいタブで開きます。"
+      "intro": "5am.routes と、それを支えるオープンなプロジェクトを応援できます。リンクは新しいタブで開きます。"
     }
   },
   "updates": {
@@ -771,7 +771,7 @@
     "error": "このドキュメントを読み込めませんでした。しばらくしてからもう一度お試しください。"
   },
   "meta": {
-    "title": "Terraink: 無料の地図ポスター・壁紙作成ツール",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "無料のオンライン地図ポスター・壁紙ジェネレーター。好きな都市や場所の印刷に対応したオリジナル地図アートをデザインし、PNG、PDF、SVGで書き出せます。登録不要。"
   },
   "hints": {

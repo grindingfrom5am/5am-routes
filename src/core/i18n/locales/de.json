@@ -5,7 +5,7 @@
       "done": "Fertig"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "Pin",
       "heart": "Herz",
       "home": "Haus",
@@ -151,12 +151,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Installiere Terraink für schnelleren Zugriff und ein besseres Erlebnis.",
+      "deferred": "Installiere 5am.routes für schnelleren Zugriff und ein besseres Erlebnis.",
       "addToHomeScreen": "Zum Home-Bildschirm",
       "maybeLater": "Später",
       "diagnostics": "Diagnose",
       "iosHint": "Tippe auf <share/> und dann auf <strong>Zum Home-Bildschirm</strong> für schnelleren Zugriff und ein besseres Erlebnis.",
-      "androidHint": "Für schnelleren Zugriff und ein besseres Erlebnis installiere Terraink über das Browsermenü: <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>"
+      "androidHint": "Für schnelleren Zugriff und ein besseres Erlebnis installiere 5am.routes über das Browsermenü: <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>"
     },
     "diagnostics": {
       "ariaLabel": "Installationsdiagnose",
@@ -275,7 +275,7 @@
       "longitude": "Längengrad (optional)"
     },
     "geo": {
-      "deniedNative": "Der Standortzugriff ist blockiert. Aktiviere den Standort für Terraink in den Geräteeinstellungen und versuche es erneut.",
+      "deniedNative": "Der Standortzugriff ist blockiert. Aktiviere den Standort für 5am.routes in den Geräteeinstellungen und versuche es erneut.",
       "deniedBrowser": "Der Standortzugriff ist blockiert. Aktiviere die Standortberechtigung in den Browsereinstellungen und versuche es erneut.",
       "unsupported": "Standortabfrage wird in diesem Browser nicht unterstützt.",
       "insecure": "Für die Standortabfrage ist eine sichere Verbindung (HTTPS) nötig.",
@@ -404,7 +404,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink feiert {{name}}",
+      "title": "5am.routes feiert {{name}}",
       "hint": "Probier die neuen Designs aus."
     }
   },
@@ -579,11 +579,11 @@
     "support": {
       "close": "Schließen",
       "headline": "✨ Dein Poster ist fertig!",
-      "text": "Folge Terraink auf Instagram für frische Kartenideen, Designtipps und die neuesten Funktionen – und zeig uns deine Poster.",
+      "text": "Folge 5am.routes auf Instagram für frische Kartenideen, Designtipps und die neuesten Funktionen – und zeig uns deine Poster.",
       "followUs": "Folge uns",
-      "videoText": "Mehr aus Terraink herausholen? Sieh dir die 6-Minuten-Anleitung zu allen Menüs an.",
+      "videoText": "Mehr aus 5am.routes herausholen? Sieh dir die 6-Minuten-Anleitung zu allen Menüs an.",
       "videoWatch": "Auf YouTube ansehen",
-      "videoAlt": "Terraink-Videoanleitung"
+      "videoAlt": "5am.routes-Videoanleitung"
     },
     "errors": {
       "mapNotReady": "Die Karte ist noch nicht bereit.",
@@ -645,7 +645,7 @@
       "imprint": "Impressum",
       "privacy": "Datenschutz",
       "cookieSettings": "Cookie-Einstellungen",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | Mit <heart>❤︎</heart> in Hannover, Deutschland gemacht",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "Kartendaten © <link>OpenStreetMap-Mitwirkende</link>",
       "moreAttribution": "Weitere Kartenquellen"
     },
@@ -673,24 +673,24 @@
       "close": "{{title}} schließen"
     },
     "ad": {
-      "label": "Werbung hält Terraink kostenlos"
+      "label": "Werbung hält 5am.routes kostenlos"
     },
     "about": {
-      "dialog": "Über Terraink"
+      "dialog": "Über 5am.routes"
     },
     "info": {
       "helpTitle": "Hilf uns zu wachsen",
-      "helpCopy": "Terraink läuft zu 100 % im Browser und ist Open Source. Hilf uns, die Zukunft der Kartenkunst zu gestalten, und trage zu unserer Roadmap bei!",
+      "helpCopy": "5am.routes läuft zu 100 % im Browser und ist Open Source. Hilf uns, die Zukunft der Kartenkunst zu gestalten, und trage zu unserer Roadmap bei!",
       "supportProject": "Unterstützen",
       "spreadWord": "Weitersagen",
       "supportMission": "Unterstützen",
       "githubRepo": "GitHub",
-      "openRepo": "Terraink-Repository auf GitHub öffnen",
-      "starRepo": "Terraink auf GitHub mit einem Stern versehen",
+      "openRepo": "5am.routes-Repository auf GitHub öffnen",
+      "starRepo": "5am.routes auf GitHub mit einem Stern versehen",
       "star": "Stern",
       "donate": "Spenden",
-      "donateLabel": "Unterstütze Terraink und spende, damit es kostenlos bleibt",
-      "follow": "Terraink auf {{network}} folgen",
+      "donateLabel": "Unterstütze 5am.routes und spende, damit es kostenlos bleibt",
+      "follow": "5am.routes auf {{network}} folgen",
       "credits": "Nenne die Quelle, damit andere das Tool entdecken",
       "builtWith": {
         "title": "Erstellt mit",
@@ -706,7 +706,7 @@
       "githubRepository": "GitHub-Repository"
     },
     "header": {
-      "logoAlt": "Terraink-Logo",
+      "logoAlt": "5am.routes-Logo",
       "tagline": "Kostenloser Kartenposter- & Hintergrundbild-Generator",
       "about": "Info"
     },
@@ -733,7 +733,7 @@
       "doneEditing": "Fertig"
     },
     "donate": {
-      "intro": "Unterstütze Terraink und die offenen Projekte dahinter. Links öffnen sich in einem neuen Tab."
+      "intro": "Unterstütze 5am.routes und die offenen Projekte dahinter. Links öffnen sich in einem neuen Tab."
     }
   },
   "updates": {
@@ -773,7 +773,7 @@
     "error": "Dokument konnte nicht geladen werden – bitte versuche es später erneut."
   },
   "meta": {
-    "title": "Terraink: Kostenloser Kartenposter- & Wallpaper-Generator",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "Kostenloser Online-Generator für Kartenposter und Wallpaper. Gestalte individuelle, druckfertige Kartenkunst für jede Stadt oder jeden Ort – Export als PNG, PDF oder SVG. Ohne Anmeldung."
   },
   "hints": {

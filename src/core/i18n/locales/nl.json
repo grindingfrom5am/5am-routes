@@ -5,7 +5,7 @@
       "done": "Klaar"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "Pin",
       "heart": "Hart",
       "home": "Huis",
@@ -151,12 +151,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Installeer Terraink voor snellere toegang.",
+      "deferred": "Installeer 5am.routes voor snellere toegang.",
       "addToHomeScreen": "Zet op beginscherm",
       "maybeLater": "Later",
       "diagnostics": "Diagnose",
       "iosHint": "Tik op <share/> en dan op <strong>Zet op beginscherm</strong> voor snellere toegang en een betere ervaring.",
-      "androidHint": "Voor snellere toegang en een betere ervaring installeer je Terraink via het browsermenu: <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>"
+      "androidHint": "Voor snellere toegang en een betere ervaring installeer je 5am.routes via het browsermenu: <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>"
     },
     "diagnostics": {
       "ariaLabel": "Installatiediagnose",
@@ -275,7 +275,7 @@
       "longitude": "Lengte (optioneel)"
     },
     "geo": {
-      "deniedNative": "Locatietoegang is geblokkeerd. Schakel locatie voor Terraink in via de instellingen van je apparaat en probeer het opnieuw.",
+      "deniedNative": "Locatietoegang is geblokkeerd. Schakel locatie voor 5am.routes in via de instellingen van je apparaat en probeer het opnieuw.",
       "deniedBrowser": "Locatietoegang is geblokkeerd. Schakel locatietoestemming in via je browserinstellingen en probeer het opnieuw.",
       "unsupported": "Locatie wordt niet ondersteund door deze browser.",
       "insecure": "Locatie vereist HTTPS.",
@@ -404,7 +404,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink viert {{name}}",
+      "title": "5am.routes viert {{name}}",
       "hint": "Probeer de nieuwe thema's."
     }
   },
@@ -579,11 +579,11 @@
     "support": {
       "close": "Sluiten",
       "headline": "✨ Je poster is klaar!",
-      "text": "Volg Terraink op Instagram voor frisse kaartideeën, ontwerptips en de nieuwste functies — en laat de posters zien die je maakt.",
+      "text": "Volg 5am.routes op Instagram voor frisse kaartideeën, ontwerptips en de nieuwste functies — en laat de posters zien die je maakt.",
       "followUs": "Volg ons",
-      "videoText": "Meer uit Terraink halen? Bekijk de gids van 6 minuten over alle menu's.",
+      "videoText": "Meer uit 5am.routes halen? Bekijk de gids van 6 minuten over alle menu's.",
       "videoWatch": "Bekijk op YouTube",
-      "videoAlt": "Terraink-videogids"
+      "videoAlt": "5am.routes-videogids"
     },
     "errors": {
       "mapNotReady": "De kaart is nog niet klaar.",
@@ -645,7 +645,7 @@
       "imprint": "Colofon",
       "privacy": "Privacy",
       "cookieSettings": "Cookies",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | Gemaakt met <heart>❤︎</heart> in Hannover, Duitsland",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "Kaartgegevens © <link>OpenStreetMap contributors</link>",
       "moreAttribution": "Meer vermeldingen"
     },
@@ -673,24 +673,24 @@
       "close": "{{title}} sluiten"
     },
     "ad": {
-      "label": "Advertenties houden Terraink gratis"
+      "label": "Advertenties houden 5am.routes gratis"
     },
     "about": {
-      "dialog": "Over Terraink"
+      "dialog": "Over 5am.routes"
     },
     "info": {
       "helpTitle": "Help ons groeien",
-      "helpCopy": "Terraink draait 100% in je browser en is open source. Help mee de toekomst van kaartkunst te bouwen door bij te dragen aan onze roadmap!",
+      "helpCopy": "5am.routes draait 100% in je browser en is open source. Help mee de toekomst van kaartkunst te bouwen door bij te dragen aan onze roadmap!",
       "supportProject": "Steun het project",
       "spreadWord": "Vertel het door",
       "supportMission": "Steun de missie",
       "githubRepo": "GitHub-repo",
-      "openRepo": "Terraink-repo op GitHub openen",
-      "starRepo": "Ster Terraink op GitHub",
+      "openRepo": "5am.routes-repo op GitHub openen",
+      "starRepo": "Ster 5am.routes op GitHub",
       "star": "Ster",
       "donate": "Doneren",
-      "donateLabel": "Doneer om Terraink gratis te houden",
-      "follow": "Volg Terraink op {{network}}",
+      "donateLabel": "Doneer om 5am.routes gratis te houden",
+      "follow": "Volg 5am.routes op {{network}}",
       "credits": "Vermeld de bron zodat anderen de tool ontdekken",
       "builtWith": {
         "title": "Gemaakt met",
@@ -706,7 +706,7 @@
       "githubRepository": "GitHub-repository"
     },
     "header": {
-      "logoAlt": "Terraink-logo",
+      "logoAlt": "5am.routes-logo",
       "tagline": "Gratis kaartposters en achtergronden",
       "about": "Over"
     },
@@ -733,7 +733,7 @@
       "doneEditing": "Klaar"
     },
     "donate": {
-      "intro": "Steun Terraink en de open projecten waarop het draait. Links openen in een nieuw tabblad."
+      "intro": "Steun 5am.routes en de open projecten waarop het draait. Links openen in een nieuw tabblad."
     }
   },
   "updates": {
@@ -773,7 +773,7 @@
     "error": "Dit document kon niet worden geladen — probeer het later opnieuw."
   },
   "meta": {
-    "title": "Terraink: gratis maker van kaartposters en wallpapers",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "Gratis online generator voor kaartposters en wallpapers. Ontwerp eigen, drukklare kaartkunst van elke stad of locatie en exporteer als PNG, PDF of SVG. Geen account nodig."
   },
   "hints": {

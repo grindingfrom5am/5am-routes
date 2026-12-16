@@ -5,7 +5,7 @@
       "done": "Done"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "Pin",
       "heart": "Heart",
       "home": "Home",
@@ -151,12 +151,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Install Terraink for faster access and a better experience.",
+      "deferred": "Install 5am.routes for faster access and a better experience.",
       "addToHomeScreen": "Add to Home Screen",
       "maybeLater": "Maybe later",
       "diagnostics": "Diagnostics",
       "iosHint": "Tap <share/> then <strong>Add to Home Screen</strong> for faster access and a better experience.",
-      "androidHint": "For faster access and a better experience, install Terraink from your browser menu: <strong>Install app</strong> or <strong>Add to Home screen</strong>"
+      "androidHint": "For faster access and a better experience, install 5am.routes from your browser menu: <strong>Install app</strong> or <strong>Add to Home screen</strong>"
     },
     "diagnostics": {
       "ariaLabel": "Install diagnostics",
@@ -275,7 +275,7 @@
       "longitude": "Longitude (optional)"
     },
     "geo": {
-      "deniedNative": "Location access is blocked. Enable location for Terraink in your device Settings, then try again.",
+      "deniedNative": "Location access is blocked. Enable location for 5am.routes in your device Settings, then try again.",
       "deniedBrowser": "Location access is blocked. Enable location permission in your browser settings, then try again.",
       "unsupported": "Location is not supported in this browser.",
       "insecure": "Location requires a secure connection (HTTPS).",
@@ -404,7 +404,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink is celebrating {{name}}",
+      "title": "5am.routes is celebrating {{name}}",
       "hint": "Try the new themes."
     }
   },
@@ -579,11 +579,11 @@
     "support": {
       "close": "Close",
       "headline": "✨ Your poster is ready!",
-      "text": "Follow Terraink on Instagram for fresh map ideas, design tips, and the latest features — and show off the posters you make.",
+      "text": "Follow 5am.routes on Instagram for fresh map ideas, design tips, and the latest features — and show off the posters you make.",
       "followUs": "Follow us",
-      "videoText": "Want to get more out of Terraink? Watch the 6-minute guide to every menu.",
+      "videoText": "Want to get more out of 5am.routes? Watch the 6-minute guide to every menu.",
       "videoWatch": "Watch on YouTube",
-      "videoAlt": "Terraink video guide"
+      "videoAlt": "5am.routes video guide"
     },
     "errors": {
       "mapNotReady": "Map is not ready.",
@@ -645,7 +645,7 @@
       "imprint": "Imprint",
       "privacy": "Data Privacy",
       "cookieSettings": "Cookie Settings",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | Made with <heart>❤︎</heart> in Hannover, Germany",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "Map data © <link>OpenStreetMap contributors</link>",
       "moreAttribution": "More map attribution"
     },
@@ -673,24 +673,24 @@
       "close": "Close {{title}}"
     },
     "ad": {
-      "label": "Ads keep Terraink free"
+      "label": "Ads keep 5am.routes free"
     },
     "about": {
-      "dialog": "About Terraink"
+      "dialog": "About 5am.routes"
     },
     "info": {
       "helpTitle": "Help Us Grow",
-      "helpCopy": "Terraink is 100% client-side and open-source. Help us build the future of map art by contributing to our roadmap!",
+      "helpCopy": "5am.routes is 100% client-side and open-source. Help us build the future of map art by contributing to our roadmap!",
       "supportProject": "Support the project",
       "spreadWord": "Spread the word",
       "supportMission": "Support the mission",
       "githubRepo": "GitHub Repo",
-      "openRepo": "Open Terraink repository on GitHub",
-      "starRepo": "Star Terraink on GitHub",
+      "openRepo": "Open 5am.routes repository on GitHub",
+      "starRepo": "Star 5am.routes on GitHub",
       "star": "Star",
       "donate": "Donate",
-      "donateLabel": "Support Terraink and donate to keep it free",
-      "follow": "Follow Terraink on {{network}}",
+      "donateLabel": "Support 5am.routes and donate to keep it free",
+      "follow": "Follow 5am.routes on {{network}}",
       "credits": "Include credits to help others discover the tool",
       "builtWith": {
         "title": "Built with",
@@ -706,7 +706,7 @@
       "githubRepository": "GitHub repository"
     },
     "header": {
-      "logoAlt": "Terraink logo",
+      "logoAlt": "5am.routes logo",
       "tagline": "Free Map Poster & Wallpaper Creator",
       "about": "About"
     },
@@ -733,7 +733,7 @@
       "doneEditing": "Done Editing"
     },
     "donate": {
-      "intro": "Support Terraink and the open projects it runs on. Links open in a new tab."
+      "intro": "Support 5am.routes and the open projects it runs on. Links open in a new tab."
     }
   },
   "updates": {
@@ -773,7 +773,7 @@
     "error": "Couldn't load this document — please try again later."
   },
   "meta": {
-    "title": "Terraink: Free Map Poster & Wallpaper Creator",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "Free online map poster and wallpaper generator. Design custom, print-ready map art for any city or location — export as PNG, PDF, or SVG. No sign-up required."
   },
   "hints": {

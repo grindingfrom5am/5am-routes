@@ -5,7 +5,7 @@
       "done": "Bitti"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "Raptiye",
       "heart": "Kalp",
       "home": "Ev",
@@ -151,12 +151,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Daha hızlı erişim ve daha iyi bir deneyim için Terraink'i yükleyin.",
+      "deferred": "Daha hızlı erişim ve daha iyi bir deneyim için 5am.routes'i yükleyin.",
       "addToHomeScreen": "Ana ekrana ekle",
       "maybeLater": "Belki sonra",
       "diagnostics": "Tanılama",
       "iosHint": "Daha hızlı erişim ve daha iyi bir deneyim için <share/> simgesine, ardından <strong>Ana Ekrana Ekle</strong> seçeneğine dokunun.",
-      "androidHint": "Daha hızlı erişim ve daha iyi bir deneyim için Terraink'i tarayıcı menünüzden yükleyin: <strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong>"
+      "androidHint": "Daha hızlı erişim ve daha iyi bir deneyim için 5am.routes'i tarayıcı menünüzden yükleyin: <strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong>"
     },
     "diagnostics": {
       "ariaLabel": "Tanılama",
@@ -275,7 +275,7 @@
       "longitude": "Boylam (isteğe bağlı)"
     },
     "geo": {
-      "deniedNative": "Konum erişimi engellendi. Cihaz Ayarları'ndan Terraink için konumu açın, sonra tekrar deneyin.",
+      "deniedNative": "Konum erişimi engellendi. Cihaz Ayarları'ndan 5am.routes için konumu açın, sonra tekrar deneyin.",
       "deniedBrowser": "Konum erişimi engellendi. Tarayıcı ayarlarından konum iznini açın, sonra tekrar deneyin.",
       "unsupported": "Bu tarayıcı konumu desteklemiyor.",
       "insecure": "Konum için güvenli bağlantı (HTTPS) gerekir.",
@@ -404,7 +404,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink {{name}} kutluyor",
+      "title": "5am.routes {{name}} kutluyor",
       "hint": "Yeni temaları dene."
     }
   },
@@ -579,11 +579,11 @@
     "support": {
       "close": "Kapat",
       "headline": "✨ Posteriniz hazır!",
-      "text": "Yeni harita fikirleri, tasarım ipuçları ve en son özellikler için Terraink'i Instagram'da takip edin — yaptığınız posterleri de bizimle paylaşın.",
+      "text": "Yeni harita fikirleri, tasarım ipuçları ve en son özellikler için 5am.routes'i Instagram'da takip edin — yaptığınız posterleri de bizimle paylaşın.",
       "followUs": "Bizi takip edin",
-      "videoText": "Terraink'ten daha fazlasını mı istiyorsunuz? Tüm menüleri anlatan 6 dakikalık rehberi izleyin.",
+      "videoText": "5am.routes'ten daha fazlasını mı istiyorsunuz? Tüm menüleri anlatan 6 dakikalık rehberi izleyin.",
       "videoWatch": "YouTube'da izle",
-      "videoAlt": "Terraink video rehberi"
+      "videoAlt": "5am.routes video rehberi"
     },
     "errors": {
       "mapNotReady": "Harita hazır değil.",
@@ -645,7 +645,7 @@
       "imprint": "Künye",
       "privacy": "Gizlilik",
       "cookieSettings": "Çerezler",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | Hannover, Almanya'da <heart>❤︎</heart> ile yapıldı",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "Harita verileri © <link>OpenStreetMap katkıda bulunanlar</link>",
       "moreAttribution": "Daha fazla harita atfı"
     },
@@ -673,24 +673,24 @@
       "close": "{{title}} öğesini kapat"
     },
     "ad": {
-      "label": "Reklamlar Terraink'i ücretsiz tutar"
+      "label": "Reklamlar 5am.routes'i ücretsiz tutar"
     },
     "about": {
-      "dialog": "Terraink hakkında"
+      "dialog": "5am.routes hakkında"
     },
     "info": {
       "helpTitle": "Büyümemize yardım edin",
-      "helpCopy": "Terraink %100 istemci tarafında çalışır ve açık kaynaktır. Yol haritamıza katkıda bulunarak harita sanatının geleceğini birlikte inşa edelim!",
+      "helpCopy": "5am.routes %100 istemci tarafında çalışır ve açık kaynaktır. Yol haritamıza katkıda bulunarak harita sanatının geleceğini birlikte inşa edelim!",
       "supportProject": "Destek ol",
       "spreadWord": "Duyurun",
       "supportMission": "Destek ol",
       "githubRepo": "GitHub",
-      "openRepo": "Terraink deposunu GitHub'da aç",
-      "starRepo": "Terraink'i GitHub'da yıldızla",
+      "openRepo": "5am.routes deposunu GitHub'da aç",
+      "starRepo": "5am.routes'i GitHub'da yıldızla",
       "star": "Yıldızla",
       "donate": "Bağış",
-      "donateLabel": "Terraink'i ücretsiz tutmak için destek olun ve bağış yapın",
-      "follow": "Terraink'i {{network}} üzerinde takip et",
+      "donateLabel": "5am.routes'i ücretsiz tutmak için destek olun ve bağış yapın",
+      "follow": "5am.routes'i {{network}} üzerinde takip et",
       "credits": "Aracı başkalarının keşfetmesi için kaynak göstermeyi unutmayın",
       "builtWith": {
         "title": "Kullanılanlar",
@@ -706,7 +706,7 @@
       "githubRepository": "GitHub deposu"
     },
     "header": {
-      "logoAlt": "Terraink logosu",
+      "logoAlt": "5am.routes logosu",
       "tagline": "Ücretsiz harita posteri ve duvar kâğıdı",
       "about": "Hakkında"
     },
@@ -733,7 +733,7 @@
       "doneEditing": "Bitti"
     },
     "donate": {
-      "intro": "Terraink'i ve dayandığı açık projeleri destekle. Bağlantılar yeni sekmede açılır."
+      "intro": "5am.routes'i ve dayandığı açık projeleri destekle. Bağlantılar yeni sekmede açılır."
     }
   },
   "updates": {
@@ -773,7 +773,7 @@
     "error": "Bu belge yüklenemedi — lütfen daha sonra tekrar deneyin."
   },
   "meta": {
-    "title": "Terraink: Ücretsiz Harita Posteri ve Duvar Kâğıdı Oluşturucu",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "Ücretsiz çevrimiçi harita posteri ve duvar kâğıdı oluşturucu. Her şehir veya konum için baskıya hazır özel harita sanatı tasarlayın — PNG, PDF veya SVG olarak dışa aktarın. Kayıt gerekmez."
   },
   "hints": {

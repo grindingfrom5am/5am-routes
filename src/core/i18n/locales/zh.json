@@ -5,7 +5,7 @@
       "done": "完成"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "图钉",
       "heart": "爱心",
       "home": "房子",
@@ -150,12 +150,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "安装 Terraink，访问更快，体验更好。",
+      "deferred": "安装 5am.routes，访问更快，体验更好。",
       "addToHomeScreen": "添加到主屏幕",
       "maybeLater": "以后再说",
       "diagnostics": "诊断",
       "iosHint": "点按 <share/>，然后选择<strong>添加到主屏幕</strong>，访问更快，体验更好。",
-      "androidHint": "想要更快访问、更好体验，请从浏览器菜单安装 Terraink：<strong>安装应用</strong>或<strong>添加到主屏幕</strong>"
+      "androidHint": "想要更快访问、更好体验，请从浏览器菜单安装 5am.routes：<strong>安装应用</strong>或<strong>添加到主屏幕</strong>"
     },
     "diagnostics": {
       "ariaLabel": "安装诊断",
@@ -274,7 +274,7 @@
       "longitude": "经度（可选）"
     },
     "geo": {
-      "deniedNative": "位置访问已被禁止。请在设备“设置”中为 Terraink 开启定位，然后重试。",
+      "deniedNative": "位置访问已被禁止。请在设备“设置”中为 5am.routes 开启定位，然后重试。",
       "deniedBrowser": "位置访问已被禁止。请在浏览器设置中开启定位权限，然后重试。",
       "unsupported": "此浏览器不支持定位。",
       "insecure": "定位需要安全连接 (HTTPS)。",
@@ -402,7 +402,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink 正在庆祝 {{name}}",
+      "title": "5am.routes 正在庆祝 {{name}}",
       "hint": "试试新主题。"
     }
   },
@@ -577,11 +577,11 @@
     "support": {
       "close": "关闭",
       "headline": "✨ 你的海报已就绪！",
-      "text": "在 Instagram 上关注 Terraink，获取新鲜的地图创意、设计技巧和最新功能，也欢迎展示你制作的海报。",
+      "text": "在 Instagram 上关注 5am.routes，获取新鲜的地图创意、设计技巧和最新功能，也欢迎展示你制作的海报。",
       "followUs": "关注我们",
-      "videoText": "想更好地使用 Terraink？观看 6 分钟的全菜单使用指南。",
+      "videoText": "想更好地使用 5am.routes？观看 6 分钟的全菜单使用指南。",
       "videoWatch": "在 YouTube 上观看",
-      "videoAlt": "Terraink 视频指南"
+      "videoAlt": "5am.routes 视频指南"
     },
     "errors": {
       "mapNotReady": "地图尚未就绪。",
@@ -643,7 +643,7 @@
       "imprint": "法律声明",
       "privacy": "数据隐私",
       "cookieSettings": "Cookie 设置",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | 用 <heart>❤︎</heart> 制作于德国汉诺威",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "地图数据 © <link>OpenStreetMap 贡献者</link>",
       "moreAttribution": "更多地图归属信息"
     },
@@ -671,24 +671,24 @@
       "close": "关闭{{title}}"
     },
     "ad": {
-      "label": "广告让 Terraink 保持免费"
+      "label": "广告让 5am.routes 保持免费"
     },
     "about": {
-      "dialog": "关于 Terraink"
+      "dialog": "关于 5am.routes"
     },
     "info": {
       "helpTitle": "助力我们成长",
-      "helpCopy": "Terraink 完全在客户端运行，并且开源。参与我们的路线图，一起打造地图艺术的未来！",
+      "helpCopy": "5am.routes 完全在客户端运行，并且开源。参与我们的路线图，一起打造地图艺术的未来！",
       "supportProject": "支持本项目",
       "spreadWord": "帮忙宣传",
       "supportMission": "支持我们的使命",
       "githubRepo": "GitHub 仓库",
-      "openRepo": "在 GitHub 上打开 Terraink 仓库",
-      "starRepo": "在 GitHub 上为 Terraink 点星",
+      "openRepo": "在 GitHub 上打开 5am.routes 仓库",
+      "starRepo": "在 GitHub 上为 5am.routes 点星",
       "star": "点星",
       "donate": "捐赠",
-      "donateLabel": "支持 Terraink，捐赠让它保持免费",
-      "follow": "在 {{network}} 上关注 Terraink",
+      "donateLabel": "支持 5am.routes，捐赠让它保持免费",
+      "follow": "在 {{network}} 上关注 5am.routes",
       "credits": "注明出处，帮助更多人发现这个工具",
       "builtWith": {
         "title": "技术支持",
@@ -704,7 +704,7 @@
       "githubRepository": "GitHub 仓库"
     },
     "header": {
-      "logoAlt": "Terraink 标志",
+      "logoAlt": "5am.routes 标志",
       "tagline": "免费地图海报与壁纸制作工具",
       "about": "关于"
     },
@@ -731,7 +731,7 @@
       "doneEditing": "完成编辑"
     },
     "donate": {
-      "intro": "支持 Terraink 及其依托的开源项目。链接将在新标签页中打开。"
+      "intro": "支持 5am.routes 及其依托的开源项目。链接将在新标签页中打开。"
     }
   },
   "updates": {
@@ -771,7 +771,7 @@
     "error": "无法加载此文档，请稍后再试。"
   },
   "meta": {
-    "title": "Terraink：免费地图海报与壁纸生成器",
+    "title": "5am.routes：免费地图海报与壁纸生成器",
     "description": "免费在线地图海报和壁纸生成器。为任意城市或地点设计专属、可直接打印的地图艺术作品，支持导出 PNG、PDF 或 SVG。无需注册。"
   },
   "hints": {

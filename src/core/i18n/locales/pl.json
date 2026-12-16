@@ -5,7 +5,7 @@
       "done": "Gotowe"
     },
     "icons": {
-      "app-marker": "Terraink",
+      "app-marker": "5am.routes",
       "pin": "Pinezka",
       "heart": "Serce",
       "home": "Dom",
@@ -153,12 +153,12 @@
   },
   "install": {
     "prompt": {
-      "deferred": "Zainstaluj Terraink, aby mieć szybszy dostęp i wygodniejsze korzystanie.",
+      "deferred": "Zainstaluj 5am.routes, aby mieć szybszy dostęp i wygodniejsze korzystanie.",
       "addToHomeScreen": "Dodaj do ekranu głównego",
       "maybeLater": "Może później",
       "diagnostics": "Diagnostyka",
       "iosHint": "Dotknij <share/>, a potem <strong>Do ekranu początkowego</strong>, aby mieć szybszy dostęp i wygodniejsze korzystanie.",
-      "androidHint": "Aby mieć szybszy dostęp i wygodniejsze korzystanie, zainstaluj Terraink z menu przeglądarki: <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>"
+      "androidHint": "Aby mieć szybszy dostęp i wygodniejsze korzystanie, zainstaluj 5am.routes z menu przeglądarki: <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>"
     },
     "diagnostics": {
       "ariaLabel": "Diagnostyka",
@@ -277,7 +277,7 @@
       "longitude": "Długość (opc.)"
     },
     "geo": {
-      "deniedNative": "Dostęp do lokalizacji jest zablokowany. Włącz lokalizację dla Terraink w ustawieniach urządzenia i spróbuj ponownie.",
+      "deniedNative": "Dostęp do lokalizacji jest zablokowany. Włącz lokalizację dla 5am.routes w ustawieniach urządzenia i spróbuj ponownie.",
       "deniedBrowser": "Dostęp do lokalizacji jest zablokowany. Włącz uprawnienie do lokalizacji w ustawieniach przeglądarki i spróbuj ponownie.",
       "unsupported": "Ta przeglądarka nie obsługuje lokalizacji.",
       "insecure": "Lokalizacja wymaga bezpiecznego połączenia (HTTPS).",
@@ -408,7 +408,7 @@
   },
   "campaigns": {
     "intro": {
-      "title": "Terraink świętuje {{name}}",
+      "title": "5am.routes świętuje {{name}}",
       "hint": "Wypróbuj nowe motywy."
     }
   },
@@ -583,11 +583,11 @@
     "support": {
       "close": "Zamknij",
       "headline": "✨ Twój plakat jest gotowy!",
-      "text": "Obserwuj Terraink na Instagramie, by poznać nowe pomysły na mapy, wskazówki projektowe i najnowsze funkcje — i pochwal się swoimi plakatami.",
+      "text": "Obserwuj 5am.routes na Instagramie, by poznać nowe pomysły na mapy, wskazówki projektowe i najnowsze funkcje — i pochwal się swoimi plakatami.",
       "followUs": "Obserwuj nas",
-      "videoText": "Chcesz wycisnąć więcej z Terraink? Obejrzyj 6-minutowy przewodnik po wszystkich menu.",
+      "videoText": "Chcesz wycisnąć więcej z 5am.routes? Obejrzyj 6-minutowy przewodnik po wszystkich menu.",
       "videoWatch": "Obejrzyj na YouTube",
-      "videoAlt": "Wideoporadnik Terraink"
+      "videoAlt": "Wideoporadnik 5am.routes"
     },
     "errors": {
       "mapNotReady": "Mapa nie jest gotowa.",
@@ -649,7 +649,7 @@
       "imprint": "Nota prawna",
       "privacy": "Prywatność",
       "cookieSettings": "Cookies",
-      "madeWith": "Terraink™ v{{version}} | © 2026 | Stworzone z <heart>❤︎</heart> w Hanowerze, Niemcy",
+      "madeWith": "5am.routes v{{version}}",
       "mapData": "Dane mapy © <link>współtwórcy OpenStreetMap</link>",
       "moreAttribution": "Źródła mapy"
     },
@@ -677,24 +677,24 @@
       "close": "Zamknij: {{title}}"
     },
     "ad": {
-      "label": "Reklamy utrzymują Terraink za darmo"
+      "label": "Reklamy utrzymują 5am.routes za darmo"
     },
     "about": {
-      "dialog": "O Terraink"
+      "dialog": "O 5am.routes"
     },
     "info": {
       "helpTitle": "Pomóż nam rosnąć",
-      "helpCopy": "Terraink działa w 100% po stronie klienta i ma otwarty kod. Pomóż nam budować przyszłość sztuki map, współtworząc naszą mapę drogową!",
+      "helpCopy": "5am.routes działa w 100% po stronie klienta i ma otwarty kod. Pomóż nam budować przyszłość sztuki map, współtworząc naszą mapę drogową!",
       "supportProject": "Wesprzyj projekt",
       "spreadWord": "Poleć dalej",
       "supportMission": "Wesprzyj misję",
       "githubRepo": "GitHub",
-      "openRepo": "Otwórz repozytorium Terraink na GitHub",
-      "starRepo": "Daj gwiazdkę Terraink na GitHub",
+      "openRepo": "Otwórz repozytorium 5am.routes na GitHub",
+      "starRepo": "Daj gwiazdkę 5am.routes na GitHub",
       "star": "Gwiazdka",
       "donate": "Wesprzyj",
-      "donateLabel": "Wesprzyj Terraink darowizną, by pozostał darmowy",
-      "follow": "Obserwuj Terraink na {{network}}",
+      "donateLabel": "Wesprzyj 5am.routes darowizną, by pozostał darmowy",
+      "follow": "Obserwuj 5am.routes na {{network}}",
       "credits": "Podaj źródło, by pomóc innym odkryć to narzędzie",
       "builtWith": {
         "title": "Zbudowano z",
@@ -710,7 +710,7 @@
       "githubRepository": "Repozytorium GitHub"
     },
     "header": {
-      "logoAlt": "Logo Terraink",
+      "logoAlt": "Logo 5am.routes",
       "tagline": "Darmowy kreator plakatów i tapet z map",
       "about": "O nas"
     },
@@ -737,7 +737,7 @@
       "doneEditing": "Gotowe"
     },
     "donate": {
-      "intro": "Wesprzyj Terraink i otwarte projekty, na których działa. Linki otwierają się w nowej karcie."
+      "intro": "Wesprzyj 5am.routes i otwarte projekty, na których działa. Linki otwierają się w nowej karcie."
     }
   },
   "updates": {
@@ -777,7 +777,7 @@
     "error": "Nie udało się wczytać dokumentu — spróbuj ponownie później."
   },
   "meta": {
-    "title": "Terraink: darmowy kreator plakatów i tapet z map",
+    "title": "5am.routes | Custom GPS route posters",
     "description": "Darmowy generator plakatów i tapet z map online. Projektuj własne mapy gotowe do druku dla dowolnego miasta lub miejsca i eksportuj je jako PNG, PDF lub SVG. Bez rejestracji."
   },
   "hints": {
