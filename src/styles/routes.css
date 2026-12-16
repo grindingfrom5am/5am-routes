@@ -181,3 +181,19 @@ dialog .build { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.print-inner { position: relative; display: block; }
+.print-inner > svg { position: relative; pointer-events: none; }
+.route-map {
+  position: absolute; inset: 4.642857% 6.190476% 23.928571%;
+  display: grid; place-items: center; overflow: hidden;
+  font-size: 13px; text-align: center;
+}
+.route-map img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.route-map [role="alert"] { position: relative; z-index: 2; padding: 12px; }
+.route-map button { display: block; margin: 8px auto; min-height: 44px; text-decoration: underline; }
+.enlarge { position: relative; }
+.zoom-map { position: absolute; inset: 0; width: 100%; cursor: zoom-in; }
+.sources input[hidden] { display: none; }
+.cart-row .route-map { font-size: 0; }
+.cart-row .route-map button { display: none; }
