@@ -51,7 +51,7 @@ export const ADS_SIDEBAR_ENABLED =
 export const ADSENSE_AD_CLIENT = import.meta.env.VITE_ADSENSE_AD_CLIENT ?? "";
 export const AD_SLOT_SIDEBAR = import.meta.env.VITE_AD_SLOT_SIDEBAR ?? "";
 
-export const REPO_URL = import.meta.env.VITE_REPO_URL ?? "";
+export const REPO_URL = import.meta.env.VITE_REPO_URL ?? "https://github.com/grindingfrom5am/5am-routes";
 export const REPO_API_URL = import.meta.env.VITE_REPO_API_URL ?? "";
 export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? "";
 /* Raw markdown URLs (e.g. raw.githubusercontent.com) for the in-app legal
@@ -60,7 +60,7 @@ export const LEGAL_NOTICE_URL = import.meta.env.VITE_LEGAL_NOTICE_URL ?? "";
 export const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL ?? "";
 
 export const SOCIAL_LINKEDIN = import.meta.env.VITE_SOCIAL_LINKEDIN ?? "";
-export const SOCIAL_INSTAGRAM = import.meta.env.VITE_SOCIAL_INSTAGRAM ?? "";
+export const SOCIAL_INSTAGRAM = import.meta.env.VITE_SOCIAL_INSTAGRAM ?? "https://www.instagram.com/5am.routes/";
 export const SOCIAL_REDDIT = import.meta.env.VITE_SOCIAL_REDDIT ?? "";
 export const SOCIAL_THREADS = import.meta.env.VITE_SOCIAL_THREADS ?? "";
 export const SOCIAL_YOUTUBE = import.meta.env.VITE_SOCIAL_YOUTUBE ?? "";
@@ -68,7 +68,7 @@ export const KOFI_URL = import.meta.env.VITE_KOFI_URL ?? "";
 
 /** The complete video guide, offered after downloads. Replace to change the video. */
 export const VIDEO_GUIDE_URL =
-  import.meta.env.VITE_VIDEO_GUIDE_URL ?? "https://youtu.be/Eitp-_LAqlc";
+  import.meta.env.VITE_VIDEO_GUIDE_URL ?? "";
 /** Self-hosted thumbnail (no request to YouTube until the user clicks). */
 export const VIDEO_GUIDE_THUMBNAIL = "/assets/video-guide.jpg";
 
@@ -110,8 +110,6 @@ export const DONATION_LINKS: DonationLink[] = parseDonationLinks(
 export const DEVELOPER_NAME = import.meta.env.VITE_DEVELOPER_NAME ?? "";
 export const DEVELOPER_PROFILE_URL =
   import.meta.env.VITE_DEVELOPER_PROFILE_URL ?? "";
-export const APP_CREDIT_URL =
-  import.meta.env.VITE_APP_CREDIT_URL ?? "terraink.app";
 export const APP_VERSION = String(
   import.meta.env.VITE_APP_VERSION ?? "0.0.0",
 ).trim();
