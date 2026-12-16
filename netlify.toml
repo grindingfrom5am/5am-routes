@@ -1,0 +1,8 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Scope secrets to Functions in the Netlify UI. Never include them here.
