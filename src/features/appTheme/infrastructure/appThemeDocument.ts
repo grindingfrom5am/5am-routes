@@ -1,4 +1,4 @@
-const FOLLOW_KEY = "terraink:app-theme-follow";
+const FOLLOW_KEY = "5am.routes:app-theme-follow";
 let appliedNames: string[] = [];
 
 /** Puts the app theme's CSS variables on <html>, replacing the previous set. */
