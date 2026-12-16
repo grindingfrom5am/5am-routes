@@ -1,6 +1,6 @@
 import type { UserDefaults } from "../domain/types";
 
-const STORAGE_KEY = "terraink:user-defaults";
+const STORAGE_KEY = "5am.routes:user-defaults";
 
 function isBrowserStorageAvailable(): boolean {
   return (
