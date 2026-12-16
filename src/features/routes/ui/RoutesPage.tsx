@@ -1,4 +1,5 @@
 import { readGpx } from "../infrastructure/readGpx";
+import { makeTrack } from "../domain/track";
 import { useEffect, useRef, useState } from "react";
 import { featuredRace, season, fields, formats, samples, sampleDetails, themes, type Theme, type Details } from "../domain/catalog";
 import { Poster, type Design } from "./Poster";
@@ -8,6 +9,8 @@ const initial: Design = { race: featuredRace, details: sampleDetails(featuredRac
 const source = "https://github.com/grindingfrom5am/5am-routes/tree/step-1/fork-cleanup";
 type Panel = "cart" | "strava" | "preview";
 type Item = { design: Design; format: number };
+type Activity = { id: string; name: string; date: string; distance: number; movingTime: number; elevation: number };
+const timeText = (seconds: number) => [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
 
 function Arrow() {
   return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -41,12 +44,17 @@ export default function RoutesPage() {
   const input = useRef<HTMLInputElement>(null);
   const [notice, setNotice] = useState("");
   const [reading, setReading] = useState(false);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [stravaState, setStravaState] = useState<"loading" | "connected" | "disconnected" | "unavailable">("loading");
+  const [stravaNotice, setStravaNotice] = useState("");
+  const [sourceName, setSourceName] = useState("My GPX route");
   const selected = formats[format];
   async function importTrack(file: File) {
     setReading(true);
     setNotice("");
     try {
       const track = await readGpx(file);
+      setSourceName("My GPX route");
       setDesign(previous => ({
         theme: previous.theme, race: -1, track,
         details: {
@@ -64,7 +72,73 @@ export default function RoutesPage() {
     setPanel(value);
     dialog.current?.showModal();
   };
-  const connect = () => open("strava");
+  async function loadActivities() {
+    setStravaState("loading");
+    setStravaNotice("");
+    try {
+      const response = await fetch("/api/strava/activities", { cache: "no-store" });
+      if (response.status === 401) { setStravaState("disconnected"); return; }
+      if (!response.ok) { setStravaState("unavailable"); return; }
+      const data = await response.json();
+      setActivities(data.activities);
+      setStravaState("connected");
+    } catch { setStravaState("unavailable"); }
+  }
+  const connect = () => { open("strava"); void loadActivities(); };
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const status = url.searchParams.get("strava");
+    if (!status) return;
+    url.searchParams.delete("strava");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    setPanel("strava");
+    dialog.current?.showModal();
+    void loadActivities().then(() => {
+      if (status !== "connected") setStravaNotice("Strava authorization was not completed.");
+    });
+  }, []);
+  async function selectActivity(id: string) {
+    setReading(true);
+    setStravaNotice("");
+    try {
+      const response = await fetch("/api/strava/activity?id=" + encodeURIComponent(id), { cache: "no-store" });
+      const a = await response.json();
+      if (!response.ok) throw new Error(a.error || "Unable to load activity");
+      const track = makeTrack([a.points]);
+      setSourceName("My Strava activity");
+      setDesign(previous => ({ theme: previous.theme, race: -1, track, details: {
+        title: a.name.slice(0, 28), location: a.date.slice(0,10), distance: (a.distance / 1000).toFixed(2) + " km",
+        time: timeText(a.movingTime), elevation: Math.round(a.elevation) + " m",
+      }}));
+      dialog.current?.close();
+      document.getElementById("create")?.scrollIntoView({ block: "start" });
+      setNotice("Strava activity loaded. Time is moving time.");
+    } catch (error) { setStravaNotice(error instanceof Error ? error.message : "Unable to load activity."); }
+    finally { setReading(false); }
+  }
+  async function disconnect() {
+    try {
+      const response = await fetch("/api/strava/disconnect", { method: "POST" });
+      if (!response.ok) throw new Error();
+      setActivities([]);
+      setStravaState("disconnected");
+      setDesign(previous => ({ ...initial, theme: previous.theme }));
+      setCart([]);
+      setNotice("");
+    } catch { setStravaNotice("Could not disconnect. Try again or revoke access in Strava settings."); }
+  }
+  async function selectRace(race: number) {
+    setReading(true);
+    setNotice("");
+    setDesign(previous => ({ theme: previous.theme, race, details: sampleDetails(race) }));
+    try {
+      const response = await fetch("/gpx/" + samples[race].id + ".gpx");
+      if (!response.ok) throw new Error();
+      const track = await readGpx(new File([await response.blob()], "race.gpx"));
+      setDesign(previous => previous.race === race ? { ...previous, track } : previous);
+    } catch { /* Bundled course remains available when offline. */ }
+    finally { setReading(false); }
+  }
   const goToRaces = () => {
     dialog.current?.close();
     raceSelect.current?.focus({ preventScroll: true });
@@ -121,9 +195,9 @@ export default function RoutesPage() {
                   onChange={event => {
                     const race = Number(event.target.value);
                     setNotice("");
-                    setDesign({ theme: design.theme, race, details: sampleDetails(race) });
+                    void selectRace(race);
                   }}>
-                  {design.track && <option value={-1} disabled>My GPX route</option>}
+                  {design.race === -1 && <option value={-1} disabled>{sourceName}</option>}
                   <optgroup label={season + " Abbott World Marathon Majors"}>
                     {samples.map((sample, i) => <option value={i} key={sample.id}>{sample.city} Marathon {season}</option>)}
                   </optgroup>
@@ -137,7 +211,7 @@ export default function RoutesPage() {
                   {reading ? "READING…" : "UPLOAD .GPX"}
                 </button>
               </div>
-              <p className="note" role="status">{notice || (design.track ? "GPX loaded locally. Add your finish details below." : <>{samples[design.race].date} {season} · {samples[design.race].city} Marathon. {samples[design.race].id === "tokyo" ? "2025 course reference. " : ""}Sample stats. Your GPX stays on this device.</>)}</p>
+              <p className="note" role="status">{notice || (design.race === -1 ? "Route loaded. Add your finish details below." : <>{samples[design.race].date} {season} · {samples[design.race].city} Marathon. {samples[design.race].id === "tokyo" ? "2025 course reference. " : ""}Sample stats. Your GPX stays on this device.</>)}</p>
             </fieldset>
             <fieldset>
               <legend><small>02</small> POSTER DETAILS</legend>
@@ -195,7 +269,18 @@ export default function RoutesPage() {
             </>}
             <a className="build" href="#create" onClick={() => dialog.current?.close()}>BACK TO BUILDER <Arrow /></a>
           </> : <>
-            <p>Strava connection is coming soon. Try a sample race to design your poster.</p>
+            {stravaState === "loading" && <p role="status">Checking Strava connection…</p>}
+            {stravaState === "unavailable" && <p>Strava is not configured on this deployment. Pick a race or upload a GPX file.</p>}
+            {stravaState === "disconnected" && <><p>Connect to import your last 10 activities, including private activities you authorize. Your activity is used to design your poster.</p><a className="build" href="/api/strava/auth">AUTHORIZE STRAVA <Arrow /></a></>}
+            {stravaState === "connected" && <>
+              <p>Choose one of your last 10 activities.</p>
+              {activities.length === 0 && <p>No activities found. Record a GPS activity or upload a GPX.</p>}
+              <div className="sources" style={{ display: "grid", gap: 8 }}>
+                {activities.map(a => <button className="upload" key={a.id} disabled={reading} onClick={() => void selectActivity(a.id)}>{a.name} · {a.date.slice(0,10)} · {(a.distance/1000).toFixed(2)} km</button>)}
+              </div>
+              <button className="upload" disabled={reading} onClick={() => void disconnect()}>DISCONNECT STRAVA</button>
+            </>}
+            {stravaNotice && <p role="status">{stravaNotice}</p>}
             <button className="build" onClick={goToRaces}>PICK A RACE <Arrow /></button>
           </>}
       </dialog>
