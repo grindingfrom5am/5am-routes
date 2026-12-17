@@ -24,7 +24,7 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 - Founder activated a 30-day Strava trial (subscription since 2026-12-16). Registered 5am.routes under Prints with GitHub website, local callback domain and brand icon. No API credentials in Git or chat. No paid plan authorized. https://developers.strava.com/docs/getting-started/
 - Configure STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_SESSION_SECRET (random secret 32+ characters) and NEXT_PUBLIC_APP_URL in the hosting environment, not Git. Set app callback domain to the real deploy hostname. Test with a recorded GPS activity. New applications start in single-athlete mode; capacity expansion/review required for customers.
 - Review Strava API agreement and permission for customer-specific print fulfillment before commercial integration. https://www.strava.com/legal/api
-- Vercel Hobby is non-commercial only. Netlify adapter prepared and smoke-tested; free hosting account login and deployment pending. Review plan limits before launch. https://vercel.com/docs/plans/hobby
+- Vercel Hobby is non-commercial only. Netlify adapter prepared and smoke-tested; business Netlify private source preview deployed and checkout endpoint verified. Review plan limits before launch. https://vercel.com/docs/plans/hobby
 - Obtain commercial reuse permissions for third-party course geometry; source list in src/features/routes/domain/SOURCES.md.
 - Step 4: verify Stripe test checkout for all three SKUs and poster configuration, render actual 5400 × 7200 output for 18 × 24 inches at 300 DPI, test manual fulfillment; then enable live billing.
 
@@ -39,4 +39,8 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 - Pending deployment: GitHub password recovery temporarily restricted. Netlify CLI manual deployment fallback documented in LAUNCH_CHECKLIST.md; no CLI installed in this workspace. Do not claim launch or verified sales.
 - Live delivery requires webhook or dashboard-backed manual fulfillment, receipt recovery, source reuse rights and policies. See LAUNCH_CHECKLIST.md.
 
-- First-sale campaign and daily ledger now documented in FIRST_SALE_PLAYBOOK.md. No outreach or sales were claimed or executed. Netlify's official ChatGPT connection is the preferred deployment fallback after GitHub installation auth restriction; connection pending.
+- First-sale campaign and daily ledger now documented in FIRST_SALE_PLAYBOOK.md. No outreach or sales were claimed or executed. Netlify's official ChatGPT connection is the preferred deployment fallback after GitHub installation auth restriction; connection authenticated to the personal account, so the business-team dashboard was used instead.
+
+## Deployment update
+- Private full-source Netlify preview built in the grindingfrom5am team. The checkout status endpoint responds with disabled billing (no Stripe keys). No public release. GitHub automatic integration still blocked by account recovery. No cash spent.
+

@@ -49,3 +49,6 @@ src/data/themePreviews.generated.json
 /docs/*
 !/docs/images/
 !/docs/images/**
+
+# Local Netlify linking state
+.netlify/
