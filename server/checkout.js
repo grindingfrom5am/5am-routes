@@ -9,7 +9,7 @@ function enabled(){
 }
 function json(status,body){return Response.json(body,{status,headers:{"Cache-Control":"no-store","Referrer-Policy":"no-referrer"}});}
 async function stripe(path,body){
-  const response=await fetch("https://api.stripe.com/v1/"+path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY,...(body?{"Content-Type":"application/x-www-form-urlencoded"}:{})},body,signal:AbortSignal.timeout(15000)});
+  const response=await fetch("https://api.stripe.com/v1/"+path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY,"Stripe-Version":"2026-09-30.endive",...(body?{"Content-Type":"application/x-www-form-urlencoded"}:{})},body,signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error("Stripe request failed");
   return response.json();
 }
@@ -27,7 +27,7 @@ export async function checkout(request){
       if(!Number.isInteger(format)||!products[format]||!reference(order))return json(400,{error:"Invalid order"});
       if(format!==0&&!physical)return json(409,{error:"Physical delivery is not configured. Digital PDF is available."});
       const product=products[format];
-      const body=new URLSearchParams({mode:"payment",client_reference_id:order,success_url:origin()+"/?checkout={CHECKOUT_SESSION_ID}#create",cancel_url:origin()+"/?checkout=cancelled#create","line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd","line_items[0][price_data][unit_amount]":String(product.cents),"line_items[0][price_data][product_data][name]":product.name,"metadata[app]":"5am.routes","metadata[format]":String(format),"payment_method_types[0]":"card"});
+      const body=new URLSearchParams({mode:"payment",client_reference_id:order,success_url:origin()+"/?checkout={CHECKOUT_SESSION_ID}#create",cancel_url:origin()+"/?checkout=cancelled#create","line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd","line_items[0][price_data][unit_amount]":String(product.cents),"line_items[0][price_data][product_data][name]":product.name,"metadata[app]":"5am.routes","metadata[format]":String(format),"allowed_payment_method_types[0]":"card"});
       if(format!==0){
         countries.forEach((c,i)=>body.set("shipping_address_collection[allowed_countries]["+i+"]",c));
         body.set("shipping_options[0][shipping_rate]",process.env.STRIPE_SHIPPING_RATE_ID);
