@@ -3,6 +3,7 @@ import { makeTrack } from "../domain/track";
 import { useEffect, useRef, useState } from "react";
 import { featuredRace, season, fields, formats, samples, sampleDetails, themes, type Theme, type Details } from "../domain/catalog";
 import { Poster, type Design } from "./Poster";
+import { createPrint } from "../infrastructure/printExport";
 import "@/styles/routes.css";
 
 const initial: Design = { race: featuredRace, details: sampleDetails(featuredRace), theme: "Obsidian Dark" };
@@ -48,7 +49,74 @@ export default function RoutesPage() {
   const [stravaState, setStravaState] = useState<"loading" | "connected" | "disconnected" | "unavailable">("loading");
   const [stravaNotice, setStravaNotice] = useState("");
   const [sourceName, setSourceName] = useState("My GPX route");
+  const [checkout, setCheckout] = useState<{ enabled: boolean; mode?: string; physical?: boolean }>({ enabled: false });
+  const [checkoutNote, setCheckoutNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [paid, setPaid] = useState<{ item: Item; order: string; mode: string } | null>(null);
   const selected = formats[format];
+  useEffect(() => {
+    fetch("/api/checkout/status", { cache: "no-store" }).then(r => r.json()).then(setCheckout).catch(() => {});
+    const url = new URL(window.location.href);
+    const session = url.searchParams.get("checkout") || sessionStorage.getItem("gf5_order_receipt");
+    if (!session) return;
+    url.searchParams.delete("checkout");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    setPanel("cart");
+    dialog.current?.showModal();
+    if (session === "cancelled") {
+      const draft = JSON.parse(sessionStorage.getItem("gf5_pending_order") || "null");
+      if (draft?.item) setCart([draft.item]);
+      sessionStorage.removeItem("gf5_order_receipt");
+      setCheckoutNote("Payment cancelled. Your design is saved in this tab.");
+      return;
+    }
+    void (async () => {
+      setBusy(true);
+      try {
+        const draft = JSON.parse(sessionStorage.getItem("gf5_pending_order") || "null");
+        if (!draft?.item || !draft.order) throw new Error("Order design not available in this tab. Contact support with your receipt.");
+        const response = await fetch("/api/checkout/session?session_id=" + encodeURIComponent(session) + "&order=" + encodeURIComponent(draft.order), { cache: "no-store" });
+        const receipt = await response.json();
+        if (!response.ok || !receipt.paid || receipt.format !== draft.item.format) throw new Error(receipt.error || "Payment could not be verified.");
+        setPaid({ item: draft.item, order: draft.order, mode: receipt.mode });
+        sessionStorage.setItem("gf5_order_receipt", session);
+        setCheckoutNote(receipt.mode === "test" ? "Test payment verified. No real funds were charged." : "Payment verified. Your print file is ready to generate.");
+      } catch (error) { setCheckoutNote(error instanceof Error ? error.message : "Unable to verify payment."); }
+      finally { setBusy(false); }
+    })();
+  }, []);
+  async function pay() {
+    if (cart.length !== 1 || !checkout.enabled || busy) return;
+    const item = cart[0];
+    if (item.format !== 0 && !checkout.physical) { setCheckoutNote("Physical shipping is not configured yet. Please choose Digital PDF."); return; }
+    setBusy(true); setCheckoutNote("");
+    try {
+      const order = crypto.randomUUID();
+      sessionStorage.removeItem("gf5_order_receipt");
+      setPaid(null);
+      sessionStorage.setItem("gf5_pending_order", JSON.stringify({order,item}));
+      const response = await fetch("/api/checkout/session", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({format:item.format,order})});
+      const result = await response.json();
+      if(!response.ok)throw new Error(result.error || "Checkout unavailable");
+      const url = new URL(result.url);
+      if (url.origin !== "https://checkout.stripe.com") throw new Error("Invalid checkout link");
+      window.location.assign(url.href);
+    }catch(error){setCheckoutNote(error instanceof Error ? error.message : "Checkout unavailable");setBusy(false);}
+  }
+  async function downloadPrint() {
+    if(!paid || busy)return;
+    setBusy(true);setCheckoutNote("Rendering 18 × 24 inches at 300 DPI…");
+    try{
+      const blob=await createPrint(paid.item.design,paid.item.format);
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");link.href=url;
+      link.download="5am-routes-"+paid.order+"."+(paid.item.format===0?"pdf":"png");
+      document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+      setCheckoutNote(paid.item.format===0?"Downloaded. Thank you for your order.":"Print file downloaded. Email it with your order receipt to support@grindingfrom5am.com for manual fulfillment.");
+    }catch(error){setCheckoutNote(error instanceof Error?error.message:"Export failed. Please retry.");}
+    finally{setBusy(false);}
+  }
   async function importTrack(file: File) {
     setReading(true);
     setNotice("");
@@ -124,6 +192,9 @@ export default function RoutesPage() {
       setStravaState("disconnected");
       setDesign(previous => ({ ...initial, theme: previous.theme }));
       setCart([]);
+      sessionStorage.removeItem("gf5_pending_order");
+      sessionStorage.removeItem("gf5_order_receipt");
+      setPaid(null);
       setNotice("");
     } catch { setStravaNotice("Could not disconnect. Try again or revoke access in Strava settings."); }
   }
@@ -237,7 +308,7 @@ export default function RoutesPage() {
               setCart([...cart, { design, format }]);
               open("cart");
             }}>BUY {selected.name.toUpperCase()} — ${selected.price} <Arrow /></button>
-            <p className="note">Preview only. Checkout is unavailable.</p>
+            <p className="note">{checkout.enabled ? checkout.mode === "test" ? "Checkout is in test mode. No real charges." : "Secure checkout by Stripe." : "Preview only. Checkout is not yet configured."}</p>
           </div>
         </section>
       </main>
@@ -256,6 +327,8 @@ export default function RoutesPage() {
         </div>
         {panel === "preview" ? <Poster design={design} framed={format === 2}/> :
           panel === "cart" ? <>
+            {paid && <><p>{paid.mode === "test" ? "Test order" : "Paid order"}: {paid.item.design.details.title}</p><button className="buy" disabled={busy} onClick={() => void downloadPrint()}>{busy?"RENDERING…":"DOWNLOAD PRINT FILE"} <Arrow /></button></>}
+            {checkoutNote && <p role="status">{checkoutNote}</p>}
             {!cart.length ? <p>Your cart is empty.</p> : <>
               {cart.map(({ design: item, format: index }, i) =>
                 <div className="cart-row" key={i}>
@@ -265,7 +338,11 @@ export default function RoutesPage() {
                   <button onClick={() => setCart(cart.filter((_, n) => n !== i))}>Remove</button>
                 </div>)}
               <strong>Subtotal ${cart.reduce((sum, item) => sum + formats[item.format].price, 0)}</strong>
-              <p>Preview only. Checkout is unavailable.</p>
+              {checkout.enabled ? <>
+                {cart.length !== 1 && <p>Check out one customized poster at a time.</p>}
+                {cart.length === 1 && cart[0].format !== 0 && !checkout.physical && <p>Physical fulfillment is not configured yet.</p>}
+                <button className="buy" disabled={busy || cart.length !== 1 || (cart[0]?.format !== 0 && !checkout.physical)} onClick={() => void pay()}>{checkout.mode === "test" ? "TEST CHECKOUT" : "CHECKOUT"} <Arrow /></button>
+              </> : <p>Preview only. Checkout is unavailable.</p>}
             </>}
             <a className="build" href="#create" onClick={() => dialog.current?.close()}>BACK TO BUILDER <Arrow /></a>
           </> : <>
