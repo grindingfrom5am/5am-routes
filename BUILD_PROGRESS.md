@@ -6,10 +6,10 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 |---|---:|---|
 | 1. Fork cleanup | 3/3 | Rebrand, clean poster, AGPL license + attribution footer implemented. |
 | 2. Design system | 2/2 | Three-section responsive builder, typography, themes, stats, hero and navigation. Real vector-derived street maps and compact red/yellow endpoint pins. |
-| 3. Route sources | 2/3 | Seven reference GPX presets, NYC default, local manual upload. Strava integration implemented and mocked; Strava application registered under Prints; live authorization pending secure hosting configuration and test activity. |
+| 3. Route sources | 2/3 | Seven reference GPX presets, NYC default, local manual upload. Strava integration implemented and mocked; Strava application registered under Prints; live OAuth verified on private Netlify; account has zero activities, selected GPS import still pending. |
 | 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented and mock-tested; full-resolution PNG/PDF export implemented with dimension and metadata tests. Browser QA generated a 5400 x 7200 NYC PNG and matching PDF using bundled vector data; live checkout and live-map export for arbitrary GPX pending. |
 
-**8/10 prompt work packages completed (80%).** This counts implemented/tested prompt requirements, not production or commercial readiness; Strava is only mock-tested. The PRD also requests 10–15 courses; seven are present. Tokyo remains the existing 2025 reference per founder instruction. The other six are 2026 reference tracks, not official survey data. Confirm commercial reuse rights before sales; sample stats are editable.
+**8/10 prompt work packages completed (80%).** This counts implemented/tested prompt requirements, not production or commercial readiness; Strava live OAuth and empty-list behavior verified; selected GPS activity import remains mock-tested. The PRD also requests 10–15 courses; seven are present. Tokyo remains the existing 2025 reference per founder instruction. The other six are 2026 reference tracks, not official survey data. Confirm commercial reuse rights before sales; sample stats are editable.
 
 ## Step 3 changes
 - api/strava/{auth,callback,activities,activity,disconnect}.js: Vercel-compatible handlers.
@@ -43,4 +43,8 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 
 ## Deployment update
 - Private full-source Netlify preview built in the grindingfrom5am team. The checkout status endpoint responds with disabled billing (no Stripe keys). No public release. GitHub automatic integration still blocked by account recovery. No cash spent.
+
+
+## Live OAuth verification
+- Business Netlify app has hidden client and session secrets, stable app callback, successful private redeploy and working live OAuth authorization. Empty account correctly displays no activities. No actual activity route was available. No credentials in Git. Public release and Stripe test checkout remain pending.
 

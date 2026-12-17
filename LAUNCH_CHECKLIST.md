@@ -4,7 +4,7 @@ Goal: One verified paid poster before the trial renews (approximately January 15
 
 ## Blockers before first sale
 - [x] Deploy private 5am.routes preview on a commercial-compatible free host with serverless functions. Netlify checkout status endpoint verified; public launch remains pending.
-- [ ] Configure Strava client ID/secret and session key in host-only environment variables; set exact callback host; verify athlete OAuth and route rendering. Current app registration complete; only one athlete initially allowed. Request app review/capacity when appropriate.
+- [ ] Verify selected GPS activity import and route rendering. Client ID/secret, hidden session key, stable callback and live OAuth have been configured and verified on private Netlify. Account has zero activities. Only one athlete initially allowed; request app review/capacity when appropriate.
 - [ ] Verify source permission for race reference tracks and fulfillment rights for Strava data. Until cleared, market the independently user-provided GPX workflow first; do not sell third-party course reference tracks without permission.
 - [ ] Configure Stripe test key (no charges). Test payment, cancel, receipt mismatch, reload, PNG/PDF creation. Set live key and explicit STRIPE_LIVE_ENABLED only after test and founder approval.
 - [ ] Set actual shipping region/rate and verify Printful/Gelato fulfillment cost and shipping. Keep physical checkout disabled until this is done. Digital $19 is the fastest route to validation.
@@ -33,4 +33,5 @@ Manual deployment is not yet verified on the current host, and the CLI is not in
 
 ## Verified alternative
 - Netlify business team: rainbow-bienenstitch-a483f5 (private source preview). The source ZIP build deploys serverless functions successfully. Checkout status returns disabled before key configuration. GitHub continuous deployment is still pending.
+
 
