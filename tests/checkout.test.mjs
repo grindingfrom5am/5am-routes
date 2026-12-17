@@ -15,6 +15,9 @@ test("Stripe checkout uses trusted SKU pricing and validates completed receipt",
    assert.equal(opts.body.get("line_items[0][price_data][unit_amount]"),"1900");
    assert.equal(opts.body.get("client_reference_id"),order);
    assert.equal(opts.body.get("metadata[app]"),"5am.routes");
+   assert.equal(opts.body.get("allowed_payment_method_types[0]"),"card");
+   assert.equal(opts.body.has("payment_method_types[0]"),false);
+   assert.equal(opts.headers["Stripe-Version"],"2026-09-30.endive");
    return Response.json({url:"https://checkout.stripe.com/c/pay/cs_test_mock1234"});
   }
   return Response.json({client_reference_id:order,metadata:{app:"5am.routes",format:"0"},mode:"payment",currency:"usd",amount_subtotal:1900,livemode:false,payment_status:paid?"paid":"unpaid",status:"complete"});
