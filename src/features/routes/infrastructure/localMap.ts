@@ -16,16 +16,16 @@ function camera(track: Track) {
   return { x: (w + e) / 2, y: (s + n) / 2, scale };
 }
 
-async function draw(data: string, track: Track, theme: Theme) {
+async function draw(data: string, track: Track, theme: Theme, width = 1840) {
   const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const view = new DataView(await new Response(stream).arrayBuffer());
   const canvas = document.createElement("canvas");
-  canvas.width = 1840;
-  canvas.height = 2000;
+  canvas.width = width;
+  canvas.height = Math.round(width * 1000 / 920);
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
-  ctx.scale(2, 2);
+  ctx.scale(canvas.width / 920, canvas.height / 1000);
   ctx.lineJoin = ctx.lineCap = "round";
   const [paper, ink] = themes[theme];
   const tone = (n: number) => blendHex(paper, ink, n);
@@ -104,13 +104,13 @@ async function draw(data: string, track: Track, theme: Theme) {
 }
 
 const cache = new Map<string, Promise<Blob>>();
-export function localMap(track: Track, theme: Theme) {
-  const sample = samples.find(sample => sample.track === track);
+export function localMap(track: Track, theme: Theme, width = 1840) {
+  const sample = samples.find(sample => sample.track === track || (sample.track.segments.length === track.segments.length && sample.track.segments.every((line, i) => line.length === track.segments[i].length && line.every(([lon, lat], j) => lon === track.segments[i][j][0] && lat === track.segments[i][j][1]))));
   if (!sample) return;
-  const key = sample.id + theme;
+  const key = sample.id + theme + width;
   const existing = cache.get(key);
   if (existing) return existing;
-  const job = draw(streets[sample.id], track, theme);
+  const job = draw(streets[sample.id], track, theme, width);
   cache.set(key, job);
   job.catch(() => cache.delete(key));
   return job;
