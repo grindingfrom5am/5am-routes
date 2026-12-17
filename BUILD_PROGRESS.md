@@ -7,7 +7,7 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 | 1. Fork cleanup | 3/3 | Rebrand, clean poster, AGPL license + attribution footer implemented. |
 | 2. Design system | 2/2 | Three-section responsive builder, typography, themes, stats, hero and navigation. Real vector-derived street maps and compact red/yellow endpoint pins. |
 | 3. Route sources | 2/3 | Seven reference GPX presets, NYC default, local manual upload. Strava integration implemented and mocked; Strava application registered under Prints; live authorization pending secure hosting configuration and test activity. |
-| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe and paid-order fulfillment/300 DPI export not connected. |
+| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented and mock-tested; full-resolution PNG/PDF export implemented with dimension and metadata tests. Live checkout and browser print verification pending. |
 
 **8/10 prompt work packages completed (80%).** This counts implemented/tested prompt requirements, not production or commercial readiness; Strava is only mock-tested. The PRD also requests 10–15 courses; seven are present. Tokyo remains the existing 2025 reference per founder instruction. The other six are 2026 reference tracks, not official survey data. Confirm commercial reuse rights before sales; sample stats are editable.
 
@@ -26,9 +26,15 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 - Review Strava API agreement and permission for customer-specific print fulfillment before commercial integration. https://www.strava.com/legal/api
 - Vercel Hobby is non-commercial only. Netlify adapter prepared and smoke-tested; free hosting account login and deployment pending. Review plan limits before launch. https://vercel.com/docs/plans/hobby
 - Obtain commercial reuse permissions for third-party course geometry; source list in src/features/routes/domain/SOURCES.md.
-- Step 4: create Stripe test checkout for all three SKUs, validate payment and poster configuration, implement actual 5400 × 7200 output for 18 × 24 inches at 300 DPI, test manual fulfillment; then enable live billing.
+- Step 4: verify Stripe test checkout for all three SKUs and poster configuration, render actual 5400 × 7200 output for 18 × 24 inches at 300 DPI, test manual fulfillment; then enable live billing.
 
 ## Business scorecard
 - Revenue: unverified. Orders: unverified (0 verified). Spend by this session: $0. Profit target: $300. Trial survival target: 1 paid poster before renewal.
 - Target: six framed sales at modeled $51.83 net each = $310.98 (before unmodeled costs).
 - Phase 1 after launch: 30 personalized GPX-based preview mockups and organic demos, 2 per day. Do not claim sales before payment validation.
+
+## Step 4 implementation update
+- Stripe Checkout REST endpoint uses server-controlled prices, payment mode plus matching paid receipt validation, rejects inconsistent orders, and disables live billing unless explicitly configured. Test keys only until approved. Physical shipping blocked until configured. No private GPS in Stripe metadata.
+- Print export renders map geometry natively at print resolution, preserves the typography/stats and pins, writes PDF physical dimensions and 300 DPI PNG metadata. Tests verify the PDF structure, dimensions, and PNG metadata. Actual browser rendering/visual output still needs validation.
+- Pending deployment: GitHub password recovery temporarily restricted. Netlify CLI manual deployment fallback documented in LAUNCH_CHECKLIST.md; no CLI installed in this workspace. Do not claim launch or verified sales.
+- Live delivery requires webhook or dashboard-backed manual fulfillment, receipt recovery, source reuse rights and policies. See LAUNCH_CHECKLIST.md.
