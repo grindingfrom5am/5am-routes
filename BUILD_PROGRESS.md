@@ -7,7 +7,7 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 | 1. Fork cleanup | 3/3 | Rebrand, clean poster, AGPL license + attribution footer implemented. |
 | 2. Design system | 2/2 | Three-section responsive builder, typography, themes, stats, hero and navigation. Real vector-derived street maps and compact red/yellow endpoint pins. |
 | 3. Route sources | 2/3 | Seven reference GPX presets, NYC default, local manual upload. Strava integration implemented and mocked; Strava application registered under Prints; live authorization pending secure hosting configuration and test activity. |
-| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented and mock-tested; full-resolution PNG/PDF export implemented with dimension and metadata tests. Live checkout and browser print verification pending. |
+| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented and mock-tested; full-resolution PNG/PDF export implemented with dimension and metadata tests. Browser QA generated a 5400 x 7200 NYC PNG and matching PDF using bundled vector data; live checkout and live-map export for arbitrary GPX pending. |
 
 **8/10 prompt work packages completed (80%).** This counts implemented/tested prompt requirements, not production or commercial readiness; Strava is only mock-tested. The PRD also requests 10–15 courses; seven are present. Tokyo remains the existing 2025 reference per founder instruction. The other six are 2026 reference tracks, not official survey data. Confirm commercial reuse rights before sales; sample stats are editable.
 
@@ -35,6 +35,8 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 
 ## Step 4 implementation update
 - Stripe Checkout REST endpoint uses server-controlled prices, payment mode plus matching paid receipt validation, rejects inconsistent orders, and disables live billing unless explicitly configured. Test keys only until approved. Physical shipping blocked until configured. No private GPS in Stripe metadata.
-- Print export renders map geometry natively at print resolution, preserves the typography/stats and pins, writes PDF physical dimensions and 300 DPI PNG metadata. Tests verify the PDF structure, dimensions, and PNG metadata. Actual browser rendering/visual output still needs validation.
+- Print export renders map geometry natively at print resolution, preserves the typography/stats and pins, writes PDF physical dimensions and 300 DPI PNG metadata. Tests verify the PDF structure, dimensions, and PNG metadata. Browser QA visually verified the NYC poster with bundled map geometry and both endpoint pins; PNG 5400 x 7200, 9,757,652 bytes; PDF 9,251,821 bytes. Arbitrary GPS track via live MapLibre is still unverified.
 - Pending deployment: GitHub password recovery temporarily restricted. Netlify CLI manual deployment fallback documented in LAUNCH_CHECKLIST.md; no CLI installed in this workspace. Do not claim launch or verified sales.
 - Live delivery requires webhook or dashboard-backed manual fulfillment, receipt recovery, source reuse rights and policies. See LAUNCH_CHECKLIST.md.
+
+- First-sale campaign and daily ledger now documented in FIRST_SALE_PLAYBOOK.md. No outreach or sales were claimed or executed. Netlify's official ChatGPT connection is the preferred deployment fallback after GitHub installation auth restriction; connection pending.

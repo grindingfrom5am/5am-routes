@@ -8,7 +8,8 @@ Goal: One verified paid poster before the trial renews (approximately January 15
 - [ ] Verify source permission for race reference tracks and fulfillment rights for Strava data. Until cleared, market the independently user-provided GPX workflow first; do not sell third-party course reference tracks without permission.
 - [ ] Configure Stripe test key (no charges). Test payment, cancel, receipt mismatch, reload, PNG/PDF creation. Set live key and explicit STRIPE_LIVE_ENABLED only after test and founder approval.
 - [ ] Set actual shipping region/rate and verify Printful/Gelato fulfillment cost and shipping. Keep physical checkout disabled until this is done. Digital $19 is the fastest route to validation.
-- [ ] Test on mobile; export 18 x 24 at 300 PPI (5400 x 7200). Open PDF/PNG and inspect fonts and map. Test a real GPX and offline course vector.
+- [x] Browser QA: exported NYC bundled vector poster at 5400 x 7200; visually checked PNG, pins, typography and stats; PDF generated with 18 x 24 page size.
+- [ ] Test live MapLibre arbitrary GPX export on desktop/mobile; open PDF in viewer and inspect print detail.
 - [ ] Publish policies: consent and deletion/access, privacy, digital delivery, returns and applicable statutory rights, support details, map attribution beyond front poster; no route data in payment metadata. Make refund/shipping/tax details explicit.
 - [ ] Verify Stripe live webhook or dashboard-based manual fulfillment/receipt recovery before advertising. Current checkout verifies paid return but does not have webhook/storage fulfillment; do not advertise guaranteed delivery.
 - [ ] Confirm trial renewal date and cancellation procedure.
