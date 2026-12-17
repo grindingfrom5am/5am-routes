@@ -7,7 +7,7 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 | 1. Fork cleanup | 3/3 | Rebrand, clean poster, AGPL license + attribution footer implemented. |
 | 2. Design system | 2/2 | Three-section responsive builder, typography, themes, stats, hero and navigation. Real vector-derived street maps and compact red/yellow endpoint pins. |
 | 3. Route sources | 2/3 | Seven reference GPX presets, NYC default, local manual upload. Strava integration implemented and mocked; Strava application registered under Prints; live OAuth verified on private Netlify; account has zero activities, selected GPS import still pending. |
-| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented and mock-tested; full-resolution PNG/PDF export implemented with dimension and metadata tests. Browser QA generated a 5400 x 7200 NYC PNG and matching PDF using bundled vector data; live checkout and live-map export for arbitrary GPX pending. |
+| 4. Sales | 1/2 | $19/$49/$99 product selector and demo cart. Stripe checkout/receipt validation implemented, mock-tested, and verified through a real sandbox Checkout Session; full-resolution PNG/PDF export implemented with dimension and metadata tests. Browser QA generated a 5400 x 7200 NYC PNG and matching PDF using bundled vector data; Stripe sandbox digital checkout, cancellation, successful receipt and PDF download verified; live billing and live-map export for arbitrary GPX pending. |
 
 **8/10 prompt work packages completed (80%).** This counts implemented/tested prompt requirements, not production or commercial readiness; Strava live OAuth and empty-list behavior verified; selected GPS activity import remains mock-tested. The PRD also requests 10–15 courses; seven are present. Tokyo remains the existing 2025 reference per founder instruction. The other six are 2026 reference tracks, not official survey data. Confirm commercial reuse rights before sales; sample stats are editable.
 
@@ -48,3 +48,8 @@ Updated: 2026-12-17. Branch: step-1/fork-cleanup. Goal: $300 net profit before s
 ## Live OAuth verification
 - Business Netlify app has hidden client and session secrets, stable app callback, successful private redeploy and working live OAuth authorization. Empty account correctly displays no activities. No actual activity route was available. No credentials in Git. Public release and Stripe test checkout remain pending.
 
+
+## Stripe sandbox verification
+- Test secret stored only in hidden business Netlify environment variables. Corrected the Stripe Endive API compatibility issue: allowed_payment_method_types, API version 2026-09-30.endive. Server fix and test committed to the original branch.
+- Verified hosted checkout at USD 19, payment cancellation and saved cart, successful fake-card payment, server-side paid receipt, and print-ready download. PDF header PDF-1.4, MediaBox 1296 x 1728 points (18 x 24 inches), embedded 5400 x 7200 image, 9,251,816 bytes. No real funds moved, no sale counted.
+- Private app published on stable Netlify domain; physical checkout and live billing disabled. Actual paid sale, public launch, merchant policy/tax details, manual recovery workflow, and race/Strava commercial reuse still pending.

@@ -6,7 +6,8 @@ Goal: One verified paid poster before the trial renews (approximately January 15
 - [x] Deploy private 5am.routes preview on a commercial-compatible free host with serverless functions. Netlify checkout status endpoint verified; public launch remains pending.
 - [ ] Verify selected GPS activity import and route rendering. Client ID/secret, hidden session key, stable callback and live OAuth have been configured and verified on private Netlify. Account has zero activities. Only one athlete initially allowed; request app review/capacity when appropriate.
 - [ ] Verify source permission for race reference tracks and fulfillment rights for Strava data. Until cleared, market the independently user-provided GPX workflow first; do not sell third-party course reference tracks without permission.
-- [ ] Configure Stripe test key (no charges). Test payment, cancel, receipt mismatch, reload, PNG/PDF creation. Set live key and explicit STRIPE_LIVE_ENABLED only after test and founder approval.
+- [x] Configure Stripe test key (no charges). Hosted $19 test payment, cancellation, verified receipt and PDF download passed. Receipt mismatch covered by a mock test. PDF: 5400 x 7200 pixels, 18 x 24 inches.
+- [ ] Enable live key and STRIPE_LIVE_ENABLED only after founder approval, merchant verification, delivery recovery and policies.
 - [ ] Set actual shipping region/rate and verify Printful/Gelato fulfillment cost and shipping. Keep physical checkout disabled until this is done. Digital $19 is the fastest route to validation.
 - [x] Browser QA: exported NYC bundled vector poster at 5400 x 7200; visually checked PNG, pins, typography and stats; PDF generated with 18 x 24 page size.
 - [ ] Test live MapLibre arbitrary GPX export on desktop/mobile; open PDF in viewer and inspect print detail.
